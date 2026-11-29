@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>ระบบแอดมินจัดทำหนังสือราชการ</title>
+<style>
+:root{--rose:#c41d7f;--rose2:#f759ab;--soft:#fff0f6;--border:#f9d0e8;--text:#3b0764;--muted:#9d5a89;--white:#fff;--green:#16a34a;--red:#dc2626;--amber:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun',sans-serif;background:linear-gradient(135deg,#fff0f6,#fce4f3,#ede9fe);min-height:100vh;color:var(--text);padding:24px}
+.wrap{max-width:1280px;margin:auto}.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 8px 28px rgba(196,29,127,.1);margin-bottom:16px}
+h1,h2{font-family:'Mitr',sans-serif;margin:0}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.title p{margin:5px 0 0;color:var(--muted)}
+.login{max-width:460px;margin:7vh auto}.field{margin-bottom:14px}label{display:block;margin-bottom:6px;font-weight:600}
+input,select{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--rose2);box-shadow:0 0 0 3px rgba(247,89,171,.15)}
+button{font-family:inherit;border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:600;transition:.2s}button:hover{transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-main{background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff}.btn-light{background:#fff0f6;color:var(--rose);border:1px solid var(--border)}.btn-detail{background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe}.btn-work{background:#fef3c7;color:#92400e}.btn-done{background:#dcfce7;color:#166534}
+.error{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:12px;margin-top:12px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:230px}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:1450px;background:#fff}th,td{padding:10px 11px;border-bottom:1px solid #f8e6f0;font-size:13px;vertical-align:top}
+th{position:sticky;top:0;background:#fdf2f8;color:#7e3a6e;text-align:left;white-space:nowrap;z-index:2}.badge{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;white-space:nowrap}.b-wait{background:#fff7ed;color:#9a3412}.b-work{background:#fef3c7;color:#92400e}.b-done{background:#dcfce7;color:#166534}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}.loading-cell{text-align:center;padding:34px;color:var(--muted)}
+.spinner{width:22px;height:22px;border:3px solid #f6d8e8;border-top-color:var(--rose2);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 8px}@keyframes spin{to{transform:rotate(360deg)}}
+.modal-backdrop{position:fixed;inset:0;background:rgba(42,10,46,.42);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;visibility:hidden;transition:.25s;padding:18px}.modal-backdrop.show{opacity:1;visibility:visible}
+.modal{width:min(430px,94vw);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.24);transform:translateY(18px) scale(.96);transition:.25s}.modal-backdrop.show .modal{transform:translateY(0) scale(1)}
+.modal-header{padding:24px;text-align:center;background:linear-gradient(135deg,var(--rose2),var(--rose));color:white}.modal-icon{width:62px;height:62px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:32px}.modal-header h2{font-size:20px}
+.modal-body{padding:24px;text-align:center;font-size:15px;line-height:1.75}.status-preview{display:inline-block;margin-top:10px;padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--rose);font-weight:700}.modal-footer{display:flex;gap:10px;padding:18px;justify-content:center;background:#fffafb}.btn-cancel{background:#f3f4f6;color:#4b5563}.btn-confirm{background:linear-gradient(135deg,var(--rose2),var(--rose));color:white;min-width:120px}
+.toast-wrap{position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:10px}.toast{width:min(390px,calc(100vw - 40px));background:white;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.17);overflow:hidden;display:flex;align-items:stretch;opacity:0;transform:translateX(110%);transition:.35s}.toast.show{opacity:1;transform:translateX(0)}
+.toast-icon{width:70px;display:flex;align-items:center;justify-content:center;font-size:30px;color:white;flex-shrink:0}.toast-success .toast-icon{background:#22c55e}.toast-error .toast-icon{background:#ef4444}.toast-info .toast-icon{background:#3b82f6}.toast-content{padding:16px 18px;flex:1}.toast-title{font-weight:700;font-size:15px;margin-bottom:4px;color:#2f163a}.toast-text{font-size:13px;color:#6b5566;line-height:1.5}.toast-close{background:transparent;color:#9b8394;padding:8px 10px;font-size:17px;align-self:flex-start}.toast-progress{height:4px;background:rgba(0,0,0,.06)}.toast-progress span{display:block;height:100%;width:100%;background:var(--rose2);animation:toastProgress 3.6s linear forwards}@keyframes toastProgress{to{width:0}}
+.detail-modal{width:min(900px,96vw);max-height:90vh;overflow:auto}.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 24px;background:linear-gradient(135deg,#f759ab,#c41d7f);color:#fff}.detail-head h2{font-size:20px}.detail-body{padding:22px 24px;text-align:left}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.detail-section{border:1px solid var(--border);border-radius:14px;padding:15px;background:#fffafb}.detail-section.full{grid-column:1/-1}.detail-section h3{margin:0 0 10px;font-size:15px;color:var(--rose);font-family:'Mitr',sans-serif}.detail-row{display:grid;grid-template-columns:180px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed #f3d6e7}.detail-row:last-child{border-bottom:0}.detail-label{font-weight:600;color:#8f4c78}.detail-value{color:#3b0764;white-space:pre-wrap;word-break:break-word}.detail-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 22px}.close-x{background:rgba(255,255,255,.18);color:#fff;font-size:22px;padding:5px 11px;border-radius:10px}.copy-btn{background:#f3e8ff;color:#6b21a8;border:1px solid #e9d5ff}
+@media(max-width:700px){body{padding:12px}.card{padding:15px}.toast-wrap{top:12px;right:12px}.modal-footer{flex-direction:column-reverse}.modal-footer button{width:100%}.detail-grid{grid-template-columns:1fr}.detail-row{grid-template-columns:1fr;gap:2px}.detail-actions button{flex:1}}
+</style>
+</head>
+<body class="eoffice-page">
+<? var sidebar = HtmlService.createTemplateFromFile('Sidebar');
+   sidebar.activeView = 'admin';
+?>
+<?!= sidebar.evaluate().getContent() ?>
+<div class="wrap">
+  <div id="loginView" class="card login">
+    <h2>🔐 เข้าสู่ระบบแอดมิน</h2><p class="small">ใช้ E-mail มหาวิทยาลัยและรหัสผ่านที่กำหนด</p>
+    <div class="field"><label>E-mail</label><input id="loginEmail" type="email" placeholder="name@nrru.ac.th" autocomplete="username"></div>
+    <div class="field"><label>รหัสผ่าน</label><input id="loginPassword" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password"></div>
+    <button class="btn-main" id="loginBtn" onclick="login()">เข้าสู่ระบบ</button><div id="loginMsg"></div>
+  </div>
+  <div id="adminView" class="hidden">
+    <div class="card"><div class="header"><div class="title"><h1>ระบบแอดมินจัดทำหนังสือราชการ</h1><p id="adminInfo">กำลังโหลดข้อมูล...</p></div><div><button class="btn-light" onclick="loadData()">รีเฟรช</button> <button class="btn-light" onclick="logout()">ออกจากระบบ</button></div></div></div>
+    <div class="card"><div class="toolbar"><input id="searchText" type="text" placeholder="ค้นหา ชื่อ รหัสนักศึกษา รายวิชา โครงการ ประเภทหนังสือ หรือหลักสูตร" oninput="render()"><select id="statusFilter" onchange="render()" style="max-width:220px"><option value="">ทุกสถานะเอกสาร</option><option value="รอดำเนินการ">รอดำเนินการ</option><option value="กำลังดำเนินการ">กำลังดำเนินการ</option><option value="เสร็จสิ้น">เสร็จสิ้น</option></select></div>
+      <div class="table-wrap"><table style="min-width:1100px"><thead><tr><th>ลำดับ</th><th>นักศึกษา</th><th>หลักสูตร</th><th>ประเภทหนังสือ</th><th>เรื่อง/คำขอ</th><th>เรียนถึง</th><th>สถานะเอกสาร</th><th>ดำเนินการ</th></tr></thead><tbody id="tbody"><tr><td colspan="8" class="loading-cell"><div class="spinner"></div>กำลังโหลด...</td></tr></tbody></table></div>
+    </div>
+  </div>
+</div>
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-header"><div class="modal-icon">📄</div><h2 id="modalTitle">ยืนยันการเปลี่ยนสถานะ</h2></div><div class="modal-body"><div id="modalMessage">คุณต้องการเปลี่ยนสถานะรายการนี้หรือไม่</div><div id="modalStatus" class="status-preview"></div></div><div class="modal-footer"><button class="btn-cancel" type="button" onclick="closeModal()">ยกเลิก</button><button class="btn-confirm" id="confirmBtn" type="button">ยืนยันการบันทึก</button></div></div></div>
+<div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal detail-modal">
+    <div class="detail-head">
+      <div><div class="small" style="color:#ffe4f1">รายละเอียดสำหรับจัดทำหนังสือราชการ</div><h2 id="detailTitle">ข้อมูลคำขอ</h2></div>
+      <button class="close-x" type="button" onclick="closeDetail()">×</button>
+    </div>
+    <div id="detailBody" class="detail-body"></div>
+    <div class="detail-actions">
+      <button class="copy-btn" type="button" onclick="copyLetterInfo()">📋 คัดลอกข้อมูลสำหรับทำหนังสือ</button>
+      <button class="btn-light" type="button" onclick="closeDetail()">ปิด</button>
+    </div>
+  </div>
+</div>
+<div id="toastWrap" class="toast-wrap"></div>
+<script>
+var token=sessionStorage.getItem('adminToken')||'',allItems=[],admin=null,pendingStatusChange=null,currentDetailItem=null;
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
+function login(){var email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value.trim(),msg=document.getElementById('loginMsg'),btn=document.getElementById('loginBtn');if(!email||!password){msg.innerHTML='<div class="error">กรุณากรอก E-mail และรหัสผ่าน</div>';return}btn.disabled=true;btn.textContent='กำลังเข้าสู่ระบบ...';msg.innerHTML='<p class="small">กำลังตรวจสอบข้อมูล...</p>';google.script.run.withSuccessHandler(function(res){btn.disabled=false;btn.textContent='เข้าสู่ระบบ';if(!res.success){msg.innerHTML='<div class="error">'+esc(res.message)+'</div>';return}token=res.token;admin=res.admin;sessionStorage.setItem('adminToken',token);msg.innerHTML='';showAdmin();showToast('success','เข้าสู่ระบบสำเร็จ','ยินดีต้อนรับเข้าสู่ระบบแอดมิน');loadData()}).withFailureHandler(function(err){btn.disabled=false;btn.textContent='เข้าสู่ระบบ';msg.innerHTML='<div class="error">'+esc(err.message)+'</div>'}).adminLogin(email,password)}
+function showAdmin(){document.getElementById('loginView').classList.add('hidden');document.getElementById('adminView').classList.remove('hidden')}
+function loadData(){if(!token)return;document.getElementById('tbody').innerHTML='<tr><td colspan="8" class="loading-cell"><div class="spinner"></div>กำลังโหลดข้อมูล...</td></tr>';google.script.run.withSuccessHandler(function(res){admin=res.admin;allItems=res.items||[];document.getElementById('adminInfo').innerHTML='<strong>'+esc(admin.name)+'</strong> | '+esc(admin.email)+'<br><span class="small">ดูแล: '+esc((admin.programs||[]).join(', '))+'</span>';render()}).withFailureHandler(function(err){showToast('error','ไม่สามารถโหลดข้อมูลได้',err.message||'เกิดข้อผิดพลาด');logout(false)}).getAdminRequests(token)}
+function render(){
+  var q=document.getElementById('searchText').value.trim().toLowerCase(),status=document.getElementById('statusFilter').value;
+  var items=allItems.filter(function(x){
+    var hay=[x.name,x.studentId,x.programName,x.courseName,x.research,x.bookType,x.advisor,x.recipient,x.target,x.expert1,x.expert2,x.expert3].join(' ').toLowerCase();
+    return(!q||hay.indexOf(q)!==-1)&&(!status||x.docStatus===status)
+  });
+  var tbody=document.getElementById('tbody');
+  if(!items.length){tbody.innerHTML='<tr><td colspan="8" class="loading-cell">ไม่พบรายการ</td></tr>';return}
+  tbody.innerHTML=items.map(function(x){
+    var badgeClass=x.docStatus==='เสร็จสิ้น'?'b-done':x.docStatus==='กำลังดำเนินการ'?'b-work':'b-wait';
+    return '<tr>'+
+      '<td>#'+esc(x.requestId)+'</td>'+
+      '<td><strong>'+esc((x.prefix||'')+' '+(x.name||''))+'</strong><br><span class="small">'+esc(x.studentId)+'</span></td>'+
+      '<td>'+esc(x.programName)+'</td>'+
+      '<td>'+esc(x.bookType)+'</td>'+
+      '<td style="min-width:260px">'+esc(x.research)+'</td>'+
+      '<td style="min-width:190px">'+esc(x.recipient)+'</td>'+
+      '<td><span class="badge '+badgeClass+'">'+esc(x.docStatus)+'</span></td>'+
+      '<td><div class="actions">'+
+        '<button class="btn-detail" onclick="showDetail('+x.row+')">ดูรายละเอียด</button>'+
+        '<button class="btn-work" onclick="setStatus('+x.row+',\'กำลังดำเนินการ\')">กำลังทำ</button>'+
+        '<button class="btn-done" onclick="setStatus('+x.row+',\'เสร็จสิ้น\')">เสร็จสิ้น</button>'+
+      '</div></td>'+
+    '</tr>'
+  }).join('')
+}
+
+function detailRow(label,value){
+  return '<div class="detail-row"><div class="detail-label">'+esc(label)+'</div><div class="detail-value">'+esc(value||'-')+'</div></div>'
+}
+function showDetail(row){
+  var x=allItems.find(function(i){return Number(i.row)===Number(row)});
+  if(!x){showToast('error','ไม่พบข้อมูล','กรุณารีเฟรชหน้าแล้วลองใหม่');return}
+  currentDetailItem=x;
+  document.getElementById('detailTitle').textContent='#'+x.requestId+' '+((x.prefix||'')+' '+(x.name||'')).trim();
+  var experts=[x.expert1,x.expert2,x.expert3].filter(function(v){return v&&v!=='-'});
+  var html=
+    '<div class="detail-grid">'+
+      '<div class="detail-section"><h3>👤 ข้อมูลผู้ขอ</h3>'+
+        detailRow('ชื่อ-สกุล',((x.prefix||'')+' '+(x.name||'')).trim())+
+        detailRow('รหัสนักศึกษา',x.studentId)+
+        detailRow('ระดับการศึกษา',x.educationLevel)+
+        detailRow('หลักสูตร',x.programName)+
+        detailRow('เบอร์โทร',x.phone)+
+        detailRow('E-mail',x.email)+
+      '</div>'+
+      '<div class="detail-section"><h3>🎓 ข้อมูลการเรียน/ผู้รับผิดชอบ</h3>'+
+        detailRow('ปีการศึกษา',x.acadYear)+
+        detailRow('อาจารย์ที่ปรึกษา/ผู้รับผิดชอบ',x.advisor)+
+        detailRow('รายวิชา/โครงการ',x.courseName)+
+      '</div>'+
+      '<div class="detail-section full"><h3>📄 ข้อมูลสำคัญสำหรับจัดทำหนังสือ</h3>'+
+        detailRow('ประเภทหนังสือ',x.bookType)+
+        detailRow('ชื่อเรื่อง/โครงการ/รายละเอียดคำขอ',x.research)+
+        detailRow('หนังสือเรียนถึง',x.recipient)+
+        detailRow('กลุ่มเป้าหมาย/หน่วยงานที่เกี่ยวข้อง',x.target)+
+        detailRow('จำนวนกลุ่มเป้าหมาย/ผู้เข้าร่วม',x.bookCount)+
+      '</div>'+
+      '<div class="detail-section full"><h3>🧑‍🔬 ผู้เชี่ยวชาญ/ผู้เกี่ยวข้อง</h3>'+
+        detailRow('ผู้เชี่ยวชาญ 1',x.expert1)+
+        detailRow('ผู้เชี่ยวชาญ 2',x.expert2)+
+        detailRow('ผู้เชี่ยวชาญ 3',x.expert3)+
+      '</div>'+
+    '</div>';
+  document.getElementById('detailBody').innerHTML=html;
+  document.getElementById('detailModal').classList.add('show')
+}
+function closeDetail(){
+  document.getElementById('detailModal').classList.remove('show');
+  currentDetailItem=null
+}
+function copyLetterInfo(){
+  var x=currentDetailItem;if(!x)return;
+  var text=[
+    'ข้อมูลสำหรับจัดทำหนังสือราชการ',
+    'ผู้ขอ: '+((x.prefix||'')+' '+(x.name||'')).trim(),
+    'รหัสนักศึกษา: '+(x.studentId||'-'),
+    'ระดับการศึกษา: '+(x.educationLevel||'-'),
+    'หลักสูตร: '+(x.programName||'-'),
+    'ปีการศึกษา: '+(x.acadYear||'-'),
+    'อาจารย์ที่ปรึกษา/ผู้รับผิดชอบ: '+(x.advisor||'-'),
+    'รายวิชา/โครงการ: '+(x.courseName||'-'),
+    'ประเภทหนังสือ: '+(x.bookType||'-'),
+    'ชื่อเรื่อง/รายละเอียดคำขอ: '+(x.research||'-'),
+    'เรียนถึง: '+(x.recipient||'-'),
+    'กลุ่มเป้าหมาย/หน่วยงาน: '+(x.target||'-'),
+    'จำนวนกลุ่มเป้าหมาย/ผู้เข้าร่วม: '+(x.bookCount||'-'),
+    'ผู้เชี่ยวชาญ 1: '+(x.expert1||'-'),
+    'ผู้เชี่ยวชาญ 2: '+(x.expert2||'-'),
+    'ผู้เชี่ยวชาญ 3: '+(x.expert3||'-'),
+    'เบอร์โทร: '+(x.phone||'-'),
+    'E-mail: '+(x.email||'-')
+  ].join('\\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){showToast('success','คัดลอกแล้ว','นำข้อมูลไปวางในแบบหนังสือได้เลย')})
+  }else{
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast('success','คัดลอกแล้ว','นำข้อมูลไปวางในแบบหนังสือได้เลย')
+  }
+}
+function setStatus(row,status){pendingStatusChange={row:row,status:status};document.getElementById('modalMessage').innerHTML='กรุณาตรวจสอบก่อนยืนยันการบันทึกสถานะรายการนี้';document.getElementById('modalStatus').textContent=status;document.getElementById('confirmBtn').disabled=false;document.getElementById('confirmBtn').textContent='ยืนยันการบันทึก';document.getElementById('confirmModal').classList.add('show')}
+function closeModal(){document.getElementById('confirmModal').classList.remove('show');pendingStatusChange=null}
+function confirmStatusChange(){if(!pendingStatusChange)return;var row=pendingStatusChange.row,status=pendingStatusChange.status,btn=document.getElementById('confirmBtn');btn.disabled=true;btn.textContent='กำลังบันทึก...';google.script.run.withSuccessHandler(function(res){document.getElementById('confirmModal').classList.remove('show');pendingStatusChange=null;showToast('success','บันทึกสถานะสำเร็จ',(res&&res.message)?res.message:'ระบบบันทึกข้อมูลเรียบร้อยแล้ว');loadData()}).withFailureHandler(function(err){btn.disabled=false;btn.textContent='ยืนยันการบันทึก';showToast('error','ไม่สามารถบันทึกได้',err&&err.message?err.message:'เกิดข้อผิดพลาดในการบันทึกข้อมูล')}).updateDocumentStatusByAdmin(token,row,status)}
+function showToast(type,title,text){var wrap=document.getElementById('toastWrap'),toast=document.createElement('div'),cls=type==='success'?'toast-success':type==='error'?'toast-error':'toast-info',icon=type==='success'?'✓':type==='error'?'!':'i';toast.className='toast '+cls;toast.innerHTML='<div class="toast-icon">'+icon+'</div><div class="toast-content"><div class="toast-title">'+esc(title)+'</div><div class="toast-text">'+esc(text)+'</div><div class="toast-progress"><span></span></div></div><button class="toast-close" type="button" aria-label="ปิด">×</button>';wrap.appendChild(toast);setTimeout(function(){toast.classList.add('show')},20);function removeToast(){toast.classList.remove('show');setTimeout(function(){if(toast.parentNode)toast.parentNode.removeChild(toast)},350)}toast.querySelector('.toast-close').addEventListener('click',removeToast);setTimeout(removeToast,3800)}
+function logout(callServer){if(callServer!==false&&token){google.script.run.adminLogout(token)}token='';admin=null;allItems=[];sessionStorage.removeItem('adminToken');document.getElementById('adminView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden');document.getElementById('loginPassword').value=''}
+document.getElementById('confirmBtn').addEventListener('click',confirmStatusChange);document.getElementById('confirmModal').addEventListener('click',function(e){if(e.target===this)closeModal()});document.getElementById('detailModal').addEventListener('click',function(e){if(e.target===this)closeDetail()});document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeDetail()}});document.getElementById('loginPassword').addEventListener('keydown',function(e){if(e.key==='Enter')login()});if(token){showAdmin();loadData()}
+</script>
+</body>
+</html>

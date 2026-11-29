@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Portal: แดชบอร์ด & ติดตามคำขอหนังสือ</title>
+<style>
+  :root {
+    --rose-50:#fff0f6; --rose-100:#ffd6e7; --rose-200:#ffadd2;
+    --rose-400:#f759ab; --rose-500:#eb2f96; --rose-600:#c41d7f; --rose-700:#9e1068;
+    --pink-soft:#fdf2f8; --pink-border:#f9d0e8; --pink-mid:#f48fbf;
+    --text-dark:#3b0764; --text-mid:#7e3a6e; --text-muted:#b06096; --text-light:#d48cb8;
+    --white:#ffffff;
+    --shadow-sm:0 2px 12px rgba(233,30,140,.08);
+    --shadow-md:0 6px 24px rgba(233,30,140,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Sarabun',sans-serif;
+    background:linear-gradient(135deg,#fff0f6 0%,#fce4f3 40%,#ede9fe 100%);
+    min-height:100vh;color:var(--text-dark);padding:28px 20px;
+  }
+  .wrap{max-width:1160px;margin:0 auto}
+
+  .header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .header-icon{
+    width:52px;height:52px;
+    background:linear-gradient(135deg,var(--rose-400),var(--rose-600));
+    border-radius:16px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 16px rgba(233,30,140,.35);flex-shrink:0;
+  }
+  .header-icon svg{width:26px;height:26px;fill:none;stroke:white;stroke-width:2}
+  .header h1{font-family:'Mitr',sans-serif;font-size:22px;font-weight:500;color:var(--text-dark);letter-spacing:-.3px}
+  .header p{font-size:13px;color:var(--text-muted);margin-top:2px}
+
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-bottom:24px}
+  .card{
+    background:var(--white);border:1px solid var(--pink-border);border-radius:18px;
+    padding:18px 20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:.06;background:var(--rose-500)}
+  .card-label{font-size:12px;font-weight:500;color:var(--text-muted);letter-spacing:.3px;margin-bottom:8px}
+  .card-num{font-family:'Mitr',sans-serif;font-size:38px;font-weight:500;color:var(--text-dark);line-height:1;margin-bottom:10px}
+  .bar-track{height:6px;background:var(--rose-50);border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;width:0%;transition:width .8s cubic-bezier(.4,0,.2,1)}
+  .bar-pending {background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+  .bar-approved{background:linear-gradient(90deg,#34d399,#10b981)}
+  .bar-rejected{background:linear-gradient(90deg,#f87171,#ef4444)}
+  .card-all{background:linear-gradient(135deg,var(--rose-500),var(--rose-700));border-color:var(--rose-500)}
+  .card-all .card-label{color:rgba(255,255,255,.75)}
+  .card-all .card-num{color:#fff}
+  .card-all::before{background:#fff;opacity:.1}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .search-box{position:relative;flex:1;min-width:220px}
+  .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-light);pointer-events:none}
+  input[type="text"]{
+    width:100%;padding:10px 14px 10px 38px;border-radius:12px;
+    border:1.5px solid var(--pink-border);background:var(--white);
+    color:var(--text-dark);font-family:'Sarabun',sans-serif;font-size:14px;
+    outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  input[type="text"]::placeholder{color:var(--text-light)}
+  input[type="text"]:focus{border-color:var(--rose-400);box-shadow:0 0 0 3px rgba(247,89,171,.18)}
+  select{
+    padding:10px 14px;border-radius:12px;border:1.5px solid var(--pink-border);
+    background:var(--white);color:var(--text-dark);font-family:'Sarabun',sans-serif;
+    font-size:14px;outline:none;cursor:pointer;
+  }
+  select:focus{border-color:var(--rose-400);box-shadow:0 0 0 3px rgba(247,89,171,.18)}
+  .btn{padding:10px 18px;border-radius:12px;border:none;font-family:'Sarabun',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap}
+  .btn-primary{background:linear-gradient(135deg,var(--rose-400),var(--rose-600));color:#fff;box-shadow:0 3px 12px rgba(233,30,140,.3)}
+  .btn-primary:hover{box-shadow:0 6px 20px rgba(233,30,140,.4);transform:translateY(-1px)}
+  .btn-ghost{background:var(--white);color:var(--text-mid);border:1.5px solid var(--pink-border)}
+  .btn-ghost:hover{background:var(--pink-soft);border-color:var(--pink-mid)}
+  .btn-row{display:flex;gap:8px}
+
+  .table-wrap{
+    background:var(--white);border:1px solid var(--pink-border);border-radius:18px;
+    overflow:hidden;box-shadow:var(--shadow-sm);max-height:520px;overflow-y:auto;
+  }
+  .table-wrap::-webkit-scrollbar{width:6px;height:6px}
+  .table-wrap::-webkit-scrollbar-track{background:var(--pink-soft)}
+  .table-wrap::-webkit-scrollbar-thumb{background:var(--pink-mid);border-radius:99px}
+  table{width:100%;border-collapse:collapse}
+  thead tr{background:linear-gradient(90deg,var(--pink-soft),#fce7f3)}
+  thead th{
+    position:sticky;top:0;padding:13px 14px;font-size:12px;font-weight:600;
+    color:var(--text-mid);text-align:left;letter-spacing:.3px;white-space:nowrap;
+    border-bottom:1px solid var(--pink-border);
+    background:linear-gradient(90deg,var(--pink-soft),#fce7f3);z-index:2;
+  }
+  tbody tr{border-bottom:1px solid #fdf2f8;transition:background .15s}
+  tbody tr:last-child{border-bottom:none}
+  tbody tr:hover{background:var(--pink-soft)}
+  tbody td{padding:11px 14px;font-size:13.5px;color:var(--text-dark);vertical-align:middle}
+  td.muted-cell{color:var(--text-muted);padding:32px;text-align:center}
+  .nowrap{white-space:nowrap}
+
+  .badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
+  .badge-pending {background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+  .badge-approved{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+  .badge-rejected{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+  .badge-doc-pending{background:#fff0f6;color:var(--rose-600);border:1px solid var(--rose-200)}
+  .badge-doc-done{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+  .badge-other{background:var(--pink-soft);color:var(--text-mid);border:1px solid var(--pink-border)}
+
+  .loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:40px;color:var(--text-muted)}
+  .spinner{width:20px;height:20px;border:2px solid var(--pink-border);border-top-color:var(--rose-400);border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .footer-note{margin-top:14px;font-size:12px;color:var(--text-light)}
+  .footer-note code{background:var(--white);border:1px solid var(--pink-border);border-radius:6px;padding:2px 6px;color:var(--rose-600);font-size:11.5px}
+</style>
+</head>
+<body class="eoffice-page">
+<? var sidebar = HtmlService.createTemplateFromFile('Sidebar');
+   sidebar.activeView = 'portal';
+?>
+<?!= sidebar.evaluate().getContent() ?>
+<div class="wrap">
+
+  <div class="header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+    </div>
+    <div>
+      <h1>Portal: แดชบอร์ด & ติดตามคำขอหนังสือ</h1>
+      <p>รวมภาพรวมสถิติ + ตารางรายการ ทั้งหมดในหน้าเดียว</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card card-all">
+      <div class="card-label">ทั้งหมด</div>
+      <div class="card-num" id="t_all">—</div>
+    </div>
+    <div class="card">
+      <div class="card-label">รออนุมัติ</div>
+      <div class="card-num" id="t_pending">—</div>
+      <div class="bar-track"><span class="bar-fill bar-pending" id="b_pending"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">อนุมัติ</div>
+      <div class="card-num" id="t_approved">—</div>
+      <div class="bar-track"><span class="bar-fill bar-approved" id="b_approved"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">ไม่อนุมัติ</div>
+      <div class="card-num" id="t_rejected">—</div>
+      <div class="bar-track"><span class="bar-fill bar-rejected" id="b_rejected"></span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="q" type="text" placeholder="ค้นหา: รหัส / ชื่อ / เรื่องวิจัย / RequestID">
+    </div>
+    <select id="statusFilter">
+      <option value="">ทุกสถานะ</option>
+      <option value="⏳">⏳ รออนุมัติ</option>
+      <option value="✅">✅ อนุมัติ</option>
+      <option value="❌">❌ ไม่อนุมัติ</option>
+    </select>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btnSearch">ค้นหา</button>
+      <button class="btn btn-ghost"   id="btnReset">ล้างตัวกรอง</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="nowrap">เวลา</th>
+          <th>RequestID</th>
+          <th>ชื่อผู้ขอ</th>
+          <th class="nowrap">รหัส นศ.</th>
+          <th>เรื่องวิจัย</th>
+          <th class="nowrap">ประเภทหนังสือ</th>
+          <th>สถานะ</th>
+          <th class="nowrap">อาจารย์ที่ปรึกษา</th>
+          <th>สถานะเอกสาร</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr><td colspan="9" class="muted-cell"><div class="loading"><div class="spinner"></div> กำลังโหลด...</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="footer-note">URL สำหรับ Portal: <code>[WebAppURL]?view=portal</code></p>
+
+</div>
+<script>
+var allItems = [];
+
+var els = {
+  tbody     : document.getElementById('tbody'),
+  q         : document.getElementById('q'),
+  status    : document.getElementById('statusFilter'),
+  btnSearch : document.getElementById('btnSearch'),
+  btnReset  : document.getElementById('btnReset'),
+  t_all     : document.getElementById('t_all'),
+  t_pending : document.getElementById('t_pending'),
+  t_approved: document.getElementById('t_approved'),
+  t_rejected: document.getElementById('t_rejected'),
+  b_pending : document.getElementById('b_pending'),
+  b_approved: document.getElementById('b_approved'),
+  b_rejected: document.getElementById('b_rejected')
+};
+
+function fmt(d) {
+  if (!d) return '—';
+  var dt = new Date(d);
+  if (isNaN(dt)) return String(d);
+  var p = function(n){ return String(n).padStart(2,'0'); };
+  return dt.getFullYear()+'-'+p(dt.getMonth()+1)+'-'+p(dt.getDate())+' '+p(dt.getHours())+':'+p(dt.getMinutes());
+}
+
+function badge(status) {
+  if (!status || status==='-') return '<span class="badge badge-other">—</span>';
+  if (status.includes('✅')) return '<span class="badge badge-approved">'+status+'</span>';
+  if (status.includes('❌')) return '<span class="badge badge-rejected">'+status+'</span>';
+  if (status.includes('⏳')) return '<span class="badge badge-pending">'+status+'</span>';
+  return '<span class="badge badge-other">'+status+'</span>';
+}
+
+function docBadge(s) {
+  if (!s || s==='-') return '<span class="badge badge-other">—</span>';
+  if (s.includes('เสร็จสิ้น'))   return '<span class="badge badge-doc-done">'+s+'</span>';
+  if (s.includes('กำลังดำเนิน')) return '<span class="badge badge-doc-pending">'+s+'</span>';
+  return '<span class="badge badge-other">'+s+'</span>';
+}
+
+function updateStats(counts) {
+  var total    = counts.total    || 0;
+  var pending  = counts.pending  || 0;
+  var approved = counts.approved || 0;
+  var rejected = counts.rejected || 0;
+  var pct = function(n){ return total ? Math.round(n*100/total) : 0; };
+
+  els.t_all.textContent      = total;
+  els.t_pending.textContent  = pending;
+  els.t_approved.textContent = approved;
+  els.t_rejected.textContent = rejected;
+  els.b_pending.style.width  = pct(pending)  + '%';
+  els.b_approved.style.width = pct(approved) + '%';
+  els.b_rejected.style.width = pct(rejected) + '%';
+}
+
+function renderTable(items) {
+  var filterStatus = els.status.value;
+  var query        = els.q.value.trim().toLowerCase();
+
+  var filtered = items.filter(function(x) {
+    var matchStatus = !filterStatus || x.status.includes(filterStatus);
+    var matchQuery  = !query || [x.requestId, x.name, x.prefix, x.studentId, x.thesis, x.advisor]
+      .some(function(f){ return String(f||'').toLowerCase().includes(query); });
+    return matchStatus && matchQuery;
+  });
+
+  if (!filtered.length) {
+    els.tbody.innerHTML = '<tr><td colspan="9" class="muted-cell">ไม่พบข้อมูล</td></tr>';
+    return;
+  }
+
+  els.tbody.innerHTML = filtered.map(function(x) {
+    return '<tr>'
+      + '<td class="nowrap" style="color:var(--text-muted);font-size:12.5px">' + fmt(x.timestamp) + '</td>'
+      + '<td style="font-size:12.5px;font-weight:500;color:var(--rose-600)">#' + x.requestId + '</td>'
+      + '<td>' + ((x.prefix ? x.prefix+' ' : '') + (x.name||'—')) + '</td>'
+      + '<td class="nowrap" style="font-size:12.5px">' + (x.studentId||'—') + '</td>'
+      + '<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + (x.thesis||'—') + '</td>'
+      + '<td class="nowrap" style="font-size:12.5px">' + (x.bookType||'—') + '</td>'
+      + '<td>' + badge(x.status) + '</td>'
+      + '<td class="nowrap" style="font-size:12.5px">' + (x.advisor||'—') + '</td>'
+      + '<td>' + docBadge(x.docStatus) + '</td>'
+      + '</tr>';
+  }).join('');
+}
+
+function loadPortal() {
+  els.tbody.innerHTML = '<tr><td colspan="9" class="muted-cell"><div class="loading"><div class="spinner"></div> กำลังโหลด...</div></td></tr>';
+  google.script.run
+    .withSuccessHandler(function(data) {
+      allItems = data.items || [];
+      updateStats(data.counts || {});
+      renderTable(allItems);
+    })
+    .withFailureHandler(function(err) {
+      els.tbody.innerHTML = '<tr><td colspan="9" class="muted-cell">โหลดข้อมูลไม่สำเร็จ: ' + err.message + '</td></tr>';
+    })
+    .getPortalData();
+}
+
+function applyFilter(){ renderTable(allItems); }
+
+els.btnSearch.addEventListener('click', applyFilter);
+els.btnReset.addEventListener('click', function(){ els.q.value=''; els.status.value=''; renderTable(allItems); });
+els.status.addEventListener('change', applyFilter);
+els.q.addEventListener('keydown', function(e){ if(e.key==='Enter') applyFilter(); });
+
+loadPortal();
+</script>
+</body>
+</html>

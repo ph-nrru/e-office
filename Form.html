@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>ระบบขอหนังสือราชการออนไลน์ คณะสาธารณสุขศาสตร์</title>
+<style>
+  :root {
+    --rose-50:#fff0f6; --rose-100:#ffd6e7; --rose-200:#ffadd2; --rose-300:#ff85c2;
+    --rose-400:#f759ab; --rose-500:#eb2f96; --rose-600:#c41d7f; --rose-700:#9e1068;
+    --pink-soft:#fdf2f8; --pink-border:#f9d0e8; --pink-mid:#f48fbf;
+    --text-dark:#3b0764; --text-mid:#7e3a6e; --text-muted:#b06096; --text-light:#d48cb8;
+    --white:#ffffff;
+    --shadow-sm:0 2px 12px rgba(233,30,140,.08);
+    --shadow-md:0 8px 32px rgba(233,30,140,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Sarabun',sans-serif;
+    background:linear-gradient(135deg,#fff0f6 0%,#fce4f3 45%,#ede9fe 100%);
+    min-height:100vh;color:var(--text-dark);padding:28px 16px 60px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+
+  /* Nav bar */
+  .nav-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:16px;flex-wrap:wrap;gap:10px;
+  }
+  .nav-logo{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Mitr',sans-serif;font-size:13px;font-weight:500;
+    color:var(--text-mid);
+  }
+  .nav-logo svg{width:18px;height:18px;fill:none;stroke:var(--rose-500);stroke-width:2;flex-shrink:0}
+  .nav-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;border-radius:11px;border:1.5px solid var(--pink-border);
+    background:var(--white);color:var(--text-mid);
+    font-family:'Sarabun',sans-serif;font-size:13px;font-weight:500;
+    cursor:pointer;text-decoration:none;transition:all .2s;white-space:nowrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;flex-shrink:0}
+  .nav-btn:hover{background:var(--pink-soft);border-color:var(--pink-mid);color:var(--rose-600);transform:translateY(-1px)}
+  .nav-btn.active{
+    background:linear-gradient(135deg,var(--rose-400),var(--rose-600));
+    color:#fff;border-color:transparent;
+    box-shadow:0 4px 14px rgba(233,30,140,.3);
+  }
+  .nav-btn.active:hover{box-shadow:0 6px 20px rgba(233,30,140,.42);transform:translateY(-1px)}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,var(--rose-500),var(--rose-700));
+    border-radius:22px;padding:28px 28px 24px;margin-bottom:24px;
+    box-shadow:0 8px 32px rgba(233,30,140,.28);position:relative;overflow:hidden;
+  }
+  .hero::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero::after {content:'';position:absolute;bottom:-50px;left:-20px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .hero-inner{position:relative;z-index:1}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+    border-radius:99px;padding:4px 12px;font-size:12px;color:rgba(255,255,255,.9);margin-bottom:12px;
+  }
+  .hero h1{font-family:'Mitr',sans-serif;font-size:20px;font-weight:500;color:#fff;line-height:1.4;margin-bottom:6px}
+  .hero p{font-size:13px;color:rgba(255,255,255,.75)}
+  .hero-ts{
+    display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);
+    border-radius:8px;padding:6px 12px;font-size:12.5px;color:rgba(255,255,255,.9);margin-top:12px;
+  }
+
+  /* Section card */
+  .section{
+    background:var(--white);border:1px solid var(--pink-border);
+    border-radius:18px;padding:22px 24px;margin-bottom:16px;
+    box-shadow:var(--shadow-sm);animation:fadeUp .35s ease both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .section:nth-child(2){animation-delay:.05s}
+  .section:nth-child(3){animation-delay:.10s}
+  .section:nth-child(4){animation-delay:.15s}
+
+  .section-head{
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+    padding-bottom:14px;border-bottom:1px solid var(--pink-border);
+  }
+  .section-icon{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--rose-400),var(--rose-600));
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 2px 8px rgba(233,30,140,.28);
+  }
+  .section-icon svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2}
+  .section-title{font-family:'Mitr',sans-serif;font-size:15px;font-weight:500;color:var(--text-dark)}
+  .section-sub{font-size:12px;color:var(--text-muted);margin-top:1px}
+
+  /* Grid */
+  .row{display:grid;gap:14px;margin-bottom:14px}
+  .row:last-child{margin-bottom:0}
+  .col-2 {grid-template-columns:1fr 1fr}
+  .col-3 {grid-template-columns:1fr 1fr 1fr}
+  .col-14{grid-template-columns:1fr 4fr}
+  .col-12{grid-template-columns:1fr 2fr}
+  @media(max-width:560px){.col-2,.col-3,.col-14,.col-12{grid-template-columns:1fr}}
+
+  /* Fields */
+  .field{display:flex;flex-direction:column;gap:5px}
+  label{font-size:13px;font-weight:500;color:var(--text-mid)}
+  label .req{color:var(--rose-500);margin-left:2px}
+
+  input[type="text"],input[type="email"],input[type="tel"],input[type="number"],select,textarea{
+    padding:10px 13px;border-radius:11px;border:1.5px solid var(--pink-border);
+    background:var(--white);color:var(--text-dark);
+    font-family:'Sarabun',sans-serif;font-size:14px;
+    outline:none;transition:border-color .2s,box-shadow .2s;width:100%;
+  }
+  input::placeholder,textarea::placeholder{color:var(--text-light)}
+  input:focus,select:focus,textarea:focus{border-color:var(--rose-400);box-shadow:0 0 0 3px rgba(247,89,171,.15)}
+  input.error,select.error,textarea.error{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.12)}
+  textarea{resize:vertical;min-height:80px;line-height:1.6}
+  select{
+    cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d48cb8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;
+  }
+  .hint{font-size:11.5px;color:var(--text-light);margin-top:2px}
+  .helper-text{
+    display:block;margin-top:7px;padding:9px 11px;border-radius:9px;
+    background:var(--pink-soft);border:1px dashed var(--pink-mid);
+    font-size:11.8px;color:var(--text-muted);line-height:1.65;
+  }
+  .helper-text strong{color:var(--text-mid)}
+  .err-msg{font-size:11.5px;color:#ef4444;display:none}
+  .err-msg.show{display:block}
+
+  /* Timestamp */
+  .ts-display{
+    background:var(--pink-soft);border:1px solid var(--pink-border);
+    border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--text-mid);font-weight:500;
+  }
+
+  /* Expert cards */
+  .expert-card{background:var(--pink-soft);border:1px solid var(--pink-border);border-radius:12px;padding:14px 16px}
+  .expert-num{
+    font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--text-light);
+    margin-bottom:10px;display:flex;align-items:center;gap:6px;
+  }
+  .expert-num::before{
+    content:'';display:inline-block;width:18px;height:18px;
+    background:linear-gradient(135deg,var(--rose-300),var(--rose-500));
+    border-radius:5px;flex-shrink:0;
+  }
+
+  /* Submit */
+  .submit-area{text-align:center;margin-top:28px}
+  .btn-submit{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 48px;border-radius:14px;border:none;
+    background:linear-gradient(135deg,var(--rose-400),var(--rose-700));
+    color:#fff;font-family:'Mitr',sans-serif;font-size:16px;font-weight:500;
+    cursor:pointer;box-shadow:0 6px 24px rgba(233,30,140,.35);transition:all .2s;
+  }
+  .btn-submit:hover{box-shadow:0 10px 32px rgba(233,30,140,.45);transform:translateY(-2px)}
+  .btn-submit:active{transform:translateY(0)}
+  .btn-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .btn-submit svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+
+  /* Result overlay */
+  .overlay{
+    display:none;position:fixed;inset:0;z-index:99;
+    background:rgba(59,7,100,.45);align-items:center;justify-content:center;padding:20px;
+  }
+  .overlay.show{display:flex}
+  .result-box{
+    background:#fff;border-radius:22px;padding:36px 32px;
+    max-width:440px;width:100%;text-align:center;
+    box-shadow:0 16px 48px rgba(233,30,140,.2);
+    animation:popIn .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  .result-icon-wrap{width:72px;height:72px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:36px}
+  .result-ok  .result-icon-wrap{background:#f0fdf4}
+  .result-err .result-icon-wrap{background:#fef2f2}
+  .result-title{font-family:'Mitr',sans-serif;font-size:20px;font-weight:500;margin-bottom:8px}
+  .result-ok  .result-title{color:#15803d}
+  .result-err .result-title{color:#b91c1c}
+  .result-desc{font-size:14px;line-height:1.7;color:var(--text-muted);margin-bottom:22px}
+  .btn-close{
+    padding:11px 28px;border-radius:12px;border:none;
+    background:linear-gradient(135deg,var(--rose-400),var(--rose-600));
+    color:#fff;font-family:'Sarabun',sans-serif;font-size:14px;font-weight:500;
+    cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(233,30,140,.3);
+  }
+  .btn-close:hover{box-shadow:0 6px 20px rgba(233,30,140,.4)}
+  .spinner{display:inline-block;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* show/hide collapsible sections */
+  .collapsible{overflow:hidden;max-height:0;opacity:0;transition:max-height .4s cubic-bezier(.4,0,.2,1),opacity .3s ease;margin-top:0}
+  .collapsible.visible{max-height:2000px;opacity:1}
+  .section-notice{
+    display:none;align-items:center;gap:8px;
+    background:var(--pink-soft);border:1.5px dashed var(--pink-mid);
+    border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text-muted);margin-top:12px;
+  }
+  .section-notice.show{display:flex}
+</style>
+</head>
+<body class="eoffice-page">
+<? var sidebar = HtmlService.createTemplateFromFile('Sidebar');
+   sidebar.activeView = 'form';
+?>
+<?!= sidebar.evaluate().getContent() ?>
+<div class="wrap">
+
+  <!-- Faculty heading -->
+  <div class="nav-bar">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
+      ระบบขอหนังสือราชการออนไลน์ | คณะสาธารณสุขศาสตร์
+    </div>
+  </div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/>
+      </svg>
+      คณะสาธารณสุขศาสตร์ | มหาวิทยาลัยราชภัฏนครราชสีมา
+    </div>
+
+    <h1>
+      ระบบขอหนังสือราชการออนไลน์<br>
+      คณะสาธารณสุขศาสตร์
+    </h1>
+
+    <p>
+      สำหรับนักศึกษาระดับปริญญาตรี ปริญญาโท และปริญญาเอก
+      รองรับคำขอที่เกี่ยวข้องกับรายวิชา การวิจัย วิทยานิพนธ์
+      การค้นคว้าอิสระ การฝึกปฏิบัติ สหกิจศึกษา และภารกิจทางวิชาการอื่น ๆ
+      ระบบจะส่งคำขอไปยังอาจารย์ที่ปรึกษาหรืออาจารย์ผู้รับผิดชอบเพื่อพิจารณาโดยอัตโนมัติ
+    </p>
+      <div class="hero-ts">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+        <span id="tsText">—</span>
+      </div>
+    </div>
+  </div>
+
+  <form id="mainForm" novalidate>
+
+    <!-- ══ ส่วนที่ 1: ข้อมูลผู้ยื่นคำขอ ══ -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+        </div>
+        <div>
+          <div class="section-title">ข้อมูลผู้ยื่นคำขอ</div>
+          <div class="section-sub">กรอกข้อมูลนักศึกษาและข้อมูลติดต่อให้ครบถ้วน</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:14px">
+        <div class="field">
+          <label>ประทับเวลา</label>
+          <div class="ts-display" id="tsField">—</div>
+        </div>
+      </div>
+
+      <div class="row col-14">
+        <div class="field">
+          <label for="prefix">คำนำหน้า<span class="req">*</span></label>
+          <select id="prefix" required>
+            <option value="">เลือก</option>
+            <option>นาย</option>
+            <option>นางสาว</option>
+            <option>นาง</option>
+          </select>
+          <span class="err-msg" id="err_prefix">กรุณาเลือกคำนำหน้า</span>
+        </div>
+        <div class="field">
+          <label for="fullName">ชื่อ-สกุล<span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="เช่น สมใจ ดีมาก" required>
+          <span class="err-msg" id="err_fullName">กรุณากรอกชื่อ-สกุล</span>
+        </div>
+      </div>
+
+      <div class="row col-3">
+        <div class="field">
+          <label for="studentId">รหัสนักศึกษา<span class="req">*</span></label>
+          <input type="text" id="studentId" placeholder="เช่น 6500012345" required>
+          <span class="err-msg" id="err_studentId">กรุณากรอกรหัสนักศึกษา</span>
+        </div>
+        <div class="field">
+          <label for="phone">เบอร์โทรติดต่อ<span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="เช่น 0812345678" required>
+          <span class="err-msg" id="err_phone">กรุณากรอกเบอร์โทร</span>
+        </div>
+        <div class="field">
+          <label for="email">E-mail<span class="req">*</span></label>
+          <input type="email" id="email" placeholder="example@email.com" required>
+          <span class="err-msg" id="err_email">กรุณากรอก E-mail ให้ถูกต้อง</span>
+        </div>
+      </div>
+
+      <div class="row col-2">
+        <div class="field">
+          <label for="educationLevel">ระดับการศึกษา<span class="req">*</span></label>
+          <select id="educationLevel" required>
+            <option value="">— เลือกระดับการศึกษา —</option>
+            <option value="ปริญญาตรี">ป.ตรี</option>
+            <option value="ปริญญาโท">ป.โท</option>
+            <option value="ปริญญาเอก">ป.เอก</option>
+          </select>
+          <span class="err-msg" id="err_educationLevel">กรุณาเลือกระดับการศึกษา</span>
+        </div>
+        <div class="field">
+          <label for="programName">สาขาวิชา/หลักสูตร<span class="req">*</span></label>
+          <select id="programName" required>
+            <option value="">— เลือกสาขาวิชา/หลักสูตร —</option>
+            <option>สาธารณสุขชุมชน</option>
+            <option>อาชีวอนามัยและความปลอดภัย</option>
+            <option>อนามัยสิ่งแวดล้อม</option>
+            <option>บัณฑิตศึกษา ส.ม.</option>
+            <option>บัณฑิตศึกษา ส.ด.</option>
+          </select>
+          <span class="err-msg" id="err_programName">กรุณาเลือกสาขาวิชา/หลักสูตร</span>
+        </div>
+      </div>
+
+      <div class="row col-2">
+        <div class="field">
+          <label for="advisorName">อาจารย์ที่ปรึกษา / อาจารย์ผู้รับผิดชอบรายวิชา<span class="req">*</span></label>
+          <select id="advisorName" required>
+  <option value="">— เลือกอาจารย์ที่ปรึกษา / อาจารย์ผู้รับผิดชอบ —</option>
+
+  <!-- รายชื่อเดิม -->
+  <option>ผศ.ภิษณี วิจันทึก</option>
+  <option>ดร.จิรัญญา บุรีมาศ</option>
+  <option>ดร.ฐิติมา โพธิ์ชัย</option>
+  <option>รศ.ดร.อรรถวิทย์ สิงห์ศาลาแสง</option>
+  <option>อาจารย์นพเก้า บัวงาม</option>
+  <option>ผศ.ดร.ธวัชชัย เอกสันติ</option>
+  <option>ดร.นฤมล เวชจักรเวร</option>
+  <option>ผศ.ดร.วิจิตราภรณ์ ธรรมาไพศาล</option>
+  <option>ดร.ณัฐวุฒิ กกกระโทก</option>
+  <option>อาจารย์นรา ระวาดชัย</option>
+
+  <!-- รายชื่อเพิ่มเติม -->
+  <option>ผศ.ดร.จารุวรรณ ไตรทิพย์สมบัติ</option>
+  <option>ผศ.ดร.พัชรี ศรีกุตา</option>
+  <option>อาจารย์สิริสุดา ฐานะปัตโต</option>
+  <option>ผศ.ดร.ทิวากรณ์ ราชูธร</option>
+  <option>อาจารย์อุษาวดี ไพราม</option>
+  <option>อาจารย์นันทนา คะลา</option>
+  <option>ดร.วรลักษณ์ สมบูรณ์นาดี</option>
+  <option>อาจารย์พนิดา เทพชาลี</option>
+  <option>ดร.พฤมล น้อยนรินทร์</option>
+  <option>ดร.ปาริชาติ วงษ์วริศรา</option>
+  <option>ดร.อนุสรณ์ เป๋าสูงเนิน</option>
+
+  <!-- สำหรับทดสอบระบบ -->
+  <option>นางสาวธิดารัตน์ ณ จัตุรัส</option>
+</select>
+          <small class="helper-text">
+            💡 หากเป็น <strong>งานวิจัย วิทยานิพนธ์ สารนิพนธ์ หรือการค้นคว้าอิสระ</strong>
+            ให้เลือก <strong>อาจารย์ที่ปรึกษา</strong><br>
+            💡 หากเป็น <strong>รายวิชา การฝึกปฏิบัติ สหกิจศึกษา หรือกิจกรรมทางวิชาการอื่น</strong>
+            ให้เลือก <strong>อาจารย์ผู้รับผิดชอบรายวิชา</strong>
+          </small>
+          <span class="err-msg" id="err_advisorName">กรุณาเลือกอาจารย์ที่ปรึกษาหรืออาจารย์ผู้รับผิดชอบ</span>
+        </div>
+        <div class="field">
+          <label for="academicYear">ปีการศึกษา<span class="req">*</span></label>
+          <select id="academicYear" required>
+            <option value="">— เลือกปีการศึกษา —</option>
+            <option>2566</option>
+            <option>2567</option>
+            <option>2568</option>
+            <option>2569</option>
+            <option>2570</option>
+          </select>
+          <span class="err-msg" id="err_academicYear">กรุณาเลือกปีการศึกษา</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ส่วนที่ 2: รายละเอียดคำขอ ══ -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1 1 .03 2.798-1.414 2.798H4.636c-1.444 0-2.414-1.798-1.414-2.798L4.2 15.3"/></svg>
+        </div>
+        <div>
+          <div class="section-title">รายละเอียดคำขอหนังสือราชการ</div>
+          <div class="section-sub">ระบุรายวิชา โครงการ งานที่เกี่ยวข้อง และประเภทหนังสือที่ต้องการ</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="courseName">รายวิชา / โครงการ / งานที่เกี่ยวข้อง<span class="req">*</span></label>
+          <input type="text" id="courseName" placeholder="เช่น วิทยานิพนธ์ / ฝึกปฏิบัติการ / สหกิจศึกษา / ชื่อโครงการ" required>
+          <span class="hint">ระบุชื่อรายวิชา ชื่อโครงการ หรือภารกิจที่เกี่ยวข้องกับการขอหนังสือ</span>
+          <span class="err-msg" id="err_courseName">กรุณากรอกชื่อรายวิชา</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="researchTitle">ชื่อเรื่อง / ชื่อโครงการ / รายละเอียดคำขอ<span class="req">*</span></label>
+          <textarea id="researchTitle" rows="3" placeholder="ระบุชื่อเรื่องวิจัย ชื่อโครงการ หรือรายละเอียดที่เกี่ยวข้องกับคำขอ..." required></textarea>
+          <span class="err-msg" id="err_researchTitle">กรุณากรอกชื่อเรื่อง ชื่อโครงการ หรือรายละเอียดคำขอ</span>
+        </div>
+      </div>
+
+      <!-- ประเภทหนังสือ — แถวเดียว เมื่อเลือกหนังสือเชิญผู้เชี่ยวชาญ จะซ่อน targetCount -->
+      <div class="row col-2">
+        <div class="field">
+          <label for="bookType">ประเภทหนังสือ<span class="req">*</span></label>
+          <select id="bookType" required>
+            <option value="">— เลือกประเภทหนังสือ —</option>
+            <optgroup label="งานวิจัย วิทยานิพนธ์ และการค้นคว้าอิสระ">
+              <option>หนังสือขอความอนุเคราะห์ให้นักศึกษาทดลองใช้แบบสอบถาม (กลุ่มตัวอย่าง 30 คน)</option>
+              <option>หนังสือขออนุญาตเก็บข้อมูลเพื่อการวิจัย</option>
+              <option>หนังสือขอความอนุเคราะห์ข้อมูลเพื่อศึกษาวิจัย</option>
+              <option>หนังสือเชิญผู้เชี่ยวชาญตรวจเครื่องมือวิจัย</option>
+            </optgroup>
+            <optgroup label="รายวิชา การฝึกปฏิบัติ และกิจกรรมทางวิชาการ">
+              <option>หนังสือขอความอนุเคราะห์เข้าศึกษาดูงาน</option>
+              <option>หนังสือขอความอนุเคราะห์รับนักศึกษาฝึกปฏิบัติ</option>
+              <option>หนังสือส่งตัวนักศึกษาฝึกปฏิบัติหรือสหกิจศึกษา</option>
+              <option>หนังสือขออนุญาตเข้าพื้นที่หรือดำเนินกิจกรรม</option>
+              <option>หนังสือขอความอนุเคราะห์ข้อมูลเพื่อประกอบรายวิชา</option>
+              <option>หนังสือเชิญวิทยากรหรือผู้ทรงคุณวุฒิ</option>
+            </optgroup>
+            <option>อื่น ๆ</option>
+          </select>
+          <div class="collapsible" id="bookTypeOtherWrap" style="margin-top:10px">
+            <input type="text" id="bookTypeOther" placeholder="โปรดระบุประเภทหนังสือ..." style="margin-top:0">
+            <span class="err-msg" id="err_bookTypeOther">กรุณาระบุประเภทหนังสือ</span>
+          </div>
+          <span class="err-msg" id="err_bookType">กรุณาเลือกประเภทหนังสือ</span>
+        </div>
+
+        <!-- จำนวนกลุ่มเป้าหมาย — ซ่อนเมื่อเลือกหนังสือเชิญผู้เชี่ยวชาญ -->
+        <div class="field" id="targetCountWrap">
+          <label for="targetCount">จำนวนกลุ่มเป้าหมาย / ผู้เข้าร่วม (คน)<span class="req" id="targetCountReq">*</span></label>
+          <input type="number" id="targetCount" min="1" placeholder="ระบุจำนวน เช่น 120">
+          <span class="hint">ระบุจำนวนกลุ่มตัวอย่าง กลุ่มเป้าหมาย หรือผู้เข้าร่วมกิจกรรม</span>
+          <span class="err-msg" id="err_targetCount">กรุณาระบุจำนวน</span>
+        </div>
+      </div>
+
+      <!-- หนังสือเรียนถึง — ซ่อนเมื่อเลือกหนังสือเชิญผู้เชี่ยวชาญ -->
+      <div class="row" id="attentionToWrap">
+        <div class="field">
+          <label for="attentionTo">หนังสือเรียนถึง<span class="req" id="attentionToReq">*</span></label>
+          <input type="text" id="attentionTo" placeholder="เช่น ผู้อำนวยการโรงพยาบาล... / นายอำเภอ... / ผู้บริหารหน่วยงาน...">
+          <span class="hint">ระบุตำแหน่งของผู้รับและชื่อหน่วยงานให้ครบถ้วน</span>
+          <span class="err-msg" id="err_attentionTo">กรุณากรอกชื่อผู้รับหนังสือ</span>
+        </div>
+      </div>
+
+      <!-- กลุ่มเป้าหมาย — ซ่อนเมื่อเลือกหนังสือเชิญผู้เชี่ยวชาญ -->
+      <div class="row" id="targetGroupWrap">
+        <div class="field">
+          <label for="targetGroup">กลุ่มเป้าหมาย / หน่วยงานที่เกี่ยวข้อง<span class="req" id="targetGroupReq">*</span></label>
+          <input type="text" id="targetGroup" placeholder="เช่น นักเรียน อสม. บุคลากรสาธารณสุข หรือชื่อหน่วยงานที่เกี่ยวข้อง">
+          <span class="hint">ระบุกลุ่มบุคคล หน่วยงาน หรือพื้นที่ที่เกี่ยวข้องกับคำขอ</span>
+          <span class="err-msg" id="err_targetGroup">กรุณาระบุกลุ่มเป้าหมาย</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ส่วนที่ 3: ผู้เชี่ยวชาญ ══ -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+        </div>
+        <div>
+          <div class="section-title">รายชื่อผู้เชี่ยวชาญตรวจเครื่องมือวิจัย</div>
+          <div class="section-sub">จะแสดงเมื่อเลือก "หนังสือเชิญผู้เชี่ยวชาญ" หรือ "อื่น ๆ"</div>
+        </div>
+      </div>
+
+      <div class="section-notice" id="expertNotice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+        </svg>
+        ส่วนนี้จะแสดงเมื่อเลือกประเภทหนังสือเป็น "หนังสือเชิญผู้เชี่ยวชาญตรวจเครื่องมือวิจัย" หรือ "อื่น ๆ"
+      </div>
+
+      <div class="collapsible" id="expertSection">
+      <div style="display:flex;flex-direction:column;gap:12px">
+
+        <div class="expert-card">
+          <div class="expert-num">ผู้เชี่ยวชาญท่านที่ 1</div>
+          <div class="row col-12" style="margin-bottom:10px">
+            <div class="field">
+              <label for="expert1_title">คำนำหน้า/ตำแหน่ง</label>
+              <input type="text" id="expert1_title" placeholder="เช่น ผศ.ดร. / รศ. / นพ.">
+            </div>
+            <div class="field">
+              <label for="expert1_name">ชื่อ-สกุล<span class="req">*</span></label>
+              <input type="text" id="expert1_name" placeholder="ชื่อ-สกุลผู้เชี่ยวชาญ">
+              <span class="err-msg" id="err_expert1">กรุณากรอกชื่อผู้เชี่ยวชาญท่านที่ 1</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="expert1_org">สังกัด/หน่วยงาน</label>
+            <input type="text" id="expert1_org" placeholder="เช่น มหาวิทยาลัย / โรงพยาบาล...">
+          </div>
+        </div>
+
+        <div class="expert-card">
+          <div class="expert-num">ผู้เชี่ยวชาญท่านที่ 2</div>
+          <div class="row col-12" style="margin-bottom:10px">
+            <div class="field">
+              <label for="expert2_title">คำนำหน้า/ตำแหน่ง</label>
+              <input type="text" id="expert2_title" placeholder="เช่น ผศ.ดร. / รศ. / นพ.">
+            </div>
+            <div class="field">
+              <label for="expert2_name">ชื่อ-สกุล<span class="req">*</span></label>
+              <input type="text" id="expert2_name" placeholder="ชื่อ-สกุลผู้เชี่ยวชาญ">
+              <span class="err-msg" id="err_expert2">กรุณากรอกชื่อผู้เชี่ยวชาญท่านที่ 2</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="expert2_org">สังกัด/หน่วยงาน</label>
+            <input type="text" id="expert2_org" placeholder="เช่น มหาวิทยาลัย / โรงพยาบาล...">
+          </div>
+        </div>
+
+        <div class="expert-card">
+          <div class="expert-num">ผู้เชี่ยวชาญท่านที่ 3</div>
+          <div class="row col-12" style="margin-bottom:10px">
+            <div class="field">
+              <label for="expert3_title">คำนำหน้า/ตำแหน่ง</label>
+              <input type="text" id="expert3_title" placeholder="เช่น ผศ.ดร. / รศ. / นพ.">
+            </div>
+            <div class="field">
+              <label for="expert3_name">ชื่อ-สกุล<span class="req">*</span></label>
+              <input type="text" id="expert3_name" placeholder="ชื่อ-สกุลผู้เชี่ยวชาญ">
+              <span class="err-msg" id="err_expert3">กรุณากรอกชื่อผู้เชี่ยวชาญท่านที่ 3</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="expert3_org">สังกัด/หน่วยงาน</label>
+            <input type="text" id="expert3_org" placeholder="เช่น มหาวิทยาลัย / โรงพยาบาล...">
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-area">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">
+        เมื่อส่งฟอร์มแล้ว ระบบจะส่งอีเมลขอพิจารณาไปยังอาจารย์ที่ปรึกษาหรืออาจารย์ผู้รับผิดชอบโดยอัตโนมัติ
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
+          ส่งคำขอ
+        </button>
+        <a class="nav-btn" id="btnGoToDashboard" href="#" onclick="return false;"
+           style="padding:14px 24px;font-size:15px;font-family:'Mitr',sans-serif;font-weight:500">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+          ดูสถานะคำขอ
+        </a>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<!-- Result Overlay -->
+<div class="overlay" id="overlay">
+  <div class="result-box" id="resultBox">
+    <div class="result-icon-wrap" id="resultIcon"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <div class="result-desc"  id="resultDesc"></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-close" id="btnClose">กลับสู่ฟอร์ม</button>
+      <button class="btn-close" id="btnGoDashOverlay"
+              style="background:linear-gradient(135deg,#7e3a6e,#3b0764)">
+        ดูสถานะคำขอ
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  TIMESTAMP
+// ════════════════════════════════════════════════════════
+function updateTimestamp() {
+  var now  = new Date();
+  var opts = { year:'numeric', month:'long', day:'numeric',
+               hour:'2-digit', minute:'2-digit', second:'2-digit',
+               timeZone:'Asia/Bangkok' };
+  var str  = now.toLocaleString('th-TH', opts) + ' น.';
+  document.getElementById('tsText').textContent  = str;
+  document.getElementById('tsField').textContent = str;
+}
+updateTimestamp();
+setInterval(updateTimestamp, 1000);
+
+// ════════════════════════════════════════════════════════
+//  VALIDATION
+// ════════════════════════════════════════════════════════
+// Fields บังคับเสมอ
+var REQUIRED_BASE = [
+  'prefix','fullName','studentId','phone','email',
+  'educationLevel','programName','advisorName','academicYear','courseName','researchTitle',
+  'bookType'
+];
+
+// หนังสือทั่วไปต้องระบุผู้รับหนังสือ
+var REQUIRED_RECIPIENT = ['attentionTo'];
+
+// จำนวนและกลุ่มเป้าหมาย บังคับเฉพาะคำขอที่เกี่ยวกับการเก็บข้อมูล/ทดลองใช้เครื่องมือ
+var REQUIRED_TARGET_DETAILS = ['targetCount','targetGroup'];
+
+// Fields บังคับเฉพาะเมื่อเลือกหนังสือเชิญผู้เชี่ยวชาญ
+var REQUIRED_EXPERT = ['expert1_name','expert2_name','expert3_name'];
+
+function needsExpert() {
+  return document.getElementById('bookType').value === 'หนังสือเชิญผู้เชี่ยวชาญตรวจเครื่องมือวิจัย';
+}
+function needsOther() {
+  return document.getElementById('bookType').value === 'อื่น ๆ';
+}
+
+function needsTargetDetails() {
+  var value = document.getElementById('bookType').value;
+  return [
+    'หนังสือขอความอนุเคราะห์ให้นักศึกษาทดลองใช้แบบสอบถาม (กลุ่มตัวอย่าง 30 คน)',
+    'หนังสือขออนุญาตเก็บข้อมูลเพื่อการวิจัย',
+    'หนังสือขอความอนุเคราะห์ข้อมูลเพื่อศึกษาวิจัย'
+  ].indexOf(value) !== -1;
+}
+
+function getRequired() {
+  var r = REQUIRED_BASE.slice();
+  if (!needsExpert())       r = r.concat(REQUIRED_RECIPIENT);
+  if (needsTargetDetails()) r = r.concat(REQUIRED_TARGET_DETAILS);
+  if (needsExpert())        r = r.concat(REQUIRED_EXPERT);
+  if (needsOther())         r.push('bookTypeOther');
+  return r;
+}
+
+function getErrId(fieldId) {
+  return 'err_' + fieldId.replace('_name', '');
+}
+
+function validate() {
+  var valid = true;
+  getRequired().forEach(function(id) {
+    var el  = document.getElementById(id);
+    if (!el) return;
+    var err = document.getElementById(getErrId(id));
+    var val = el.value.trim();
+    if (id === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      el.classList.add('error');
+      if (err) err.classList.add('show');
+      valid = false;
+      return;
+    }
+    if (!val) {
+      el.classList.add('error');
+      if (err) err.classList.add('show');
+      valid = false;
+    } else {
+      el.classList.remove('error');
+      if (err) err.classList.remove('show');
+    }
+  });
+  return valid;
+}
+
+// live-clear errors
+var ALL_FIELDS = REQUIRED_BASE.concat(REQUIRED_RECIPIENT, REQUIRED_TARGET_DETAILS, REQUIRED_EXPERT, ['bookTypeOther']);
+ALL_FIELDS.forEach(function(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var clear = function() {
+    el.classList.remove('error');
+    var err = document.getElementById(getErrId(id));
+    if (err) err.classList.remove('show');
+  };
+  el.addEventListener('input',  clear);
+  el.addEventListener('change', clear);
+});
+
+// ════════════════════════════════════════════════════════
+//  BOOK TYPE CHANGE → show/hide sections
+// ════════════════════════════════════════════════════════
+function updateBookTypeUI() {
+  var expertSec       = document.getElementById('expertSection');
+  var expertNotice    = document.getElementById('expertNotice');
+  var otherWrap       = document.getElementById('bookTypeOtherWrap');
+  var otherInput      = document.getElementById('bookTypeOther');
+  var targetCountWrap = document.getElementById('targetCountWrap');
+  var attentionToWrap = document.getElementById('attentionToWrap');
+  var targetGroupWrap = document.getElementById('targetGroupWrap');
+
+  var showExpert = needsExpert();
+  var showOther  = needsOther();
+  var showTarget = needsTargetDetails();
+
+  // ── expert section ──
+  if (showExpert) {
+    expertSec.classList.add('visible');
+    expertNotice.classList.remove('show');
+    REQUIRED_EXPERT.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.required = true;
+    });
+  } else {
+    expertSec.classList.remove('visible');
+    expertNotice.classList.add('show');
+    REQUIRED_EXPERT.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.required = false; el.classList.remove('error'); }
+      var err = document.getElementById(getErrId(id));
+      if (err) err.classList.remove('show');
+    });
+  }
+
+  // แสดงจำนวนและกลุ่มเป้าหมายเฉพาะคำขอที่เกี่ยวกับการเก็บข้อมูล
+  targetCountWrap.style.display = showTarget ? '' : 'none';
+  targetGroupWrap.style.display = showTarget ? '' : 'none';
+
+  // หนังสือทั่วไปต้องระบุผู้รับ ยกเว้นหนังสือเชิญผู้เชี่ยวชาญ
+  attentionToWrap.style.display = showExpert ? 'none' : '';
+
+  if (!showTarget) {
+    ['targetCount','targetGroup'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.classList.remove('error'); el.value = ''; }
+      var err = document.getElementById('err_' + id);
+      if (err) err.classList.remove('show');
+    });
+  }
+
+  if (showExpert) {
+    var attentionEl = document.getElementById('attentionTo');
+    if (attentionEl) { attentionEl.classList.remove('error'); attentionEl.value = ''; }
+    var attentionErr = document.getElementById('err_attentionTo');
+    if (attentionErr) attentionErr.classList.remove('show');
+  }
+
+  // ── other text field ──
+  if (showOther) {
+    otherWrap.classList.add('visible');
+    otherInput.required = true;
+  } else {
+    otherWrap.classList.remove('visible');
+    otherInput.required = false;
+    otherInput.value = '';
+    otherInput.classList.remove('error');
+    var errOther = document.getElementById('err_bookTypeOther');
+    if (errOther) errOther.classList.remove('show');
+  }
+}
+
+document.getElementById('bookType').addEventListener('change', updateBookTypeUI);
+updateBookTypeUI();
+
+// ════════════════════════════════════════════════════════
+//  EXPERT STRING BUILDER
+// ════════════════════════════════════════════════════════
+function expertStr(n) {
+  var t   = (document.getElementById('expert' + n + '_title').value || '').trim();
+  var nm  = (document.getElementById('expert' + n + '_name').value  || '').trim();
+  var org = (document.getElementById('expert' + n + '_org').value   || '').trim();
+  return [t, nm, org ? '(' + org + ')' : ''].filter(Boolean).join(' ');
+}
+
+// ════════════════════════════════════════════════════════
+//  SUBMIT
+// ════════════════════════════════════════════════════════
+document.getElementById('mainForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  if (!validate()) {
+    var firstErr = document.querySelector('input.error, select.error, textarea.error');
+    if (firstErr) firstErr.scrollIntoView({ behavior:'smooth', block:'center' });
+    return;
+  }
+
+  var btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> กำลังส่งคำขอ...';
+
+  var formData = {
+    prefix    : document.getElementById('prefix').value,
+    name      : document.getElementById('fullName').value,
+    studentId : document.getElementById('studentId').value,
+    phone     : document.getElementById('phone').value,
+    email     : document.getElementById('email').value,
+    educationLevel : document.getElementById('educationLevel').value,
+    programName    : document.getElementById('programName').value,
+    advisor   : document.getElementById('advisorName').value,
+    acadYear  : document.getElementById('academicYear').value,
+    courseName: document.getElementById('courseName').value,
+    research  : document.getElementById('researchTitle').value,
+    bookType  : (function(){
+      var bt = document.getElementById('bookType').value;
+      if (bt === 'อื่น ๆ') {
+        var other = document.getElementById('bookTypeOther').value.trim();
+        return other ? 'อื่น ๆ: ' + other : bt;
+      }
+      return bt;
+    })(),
+    target    : document.getElementById('targetGroup').value,
+    bookCount : document.getElementById('targetCount').value,
+    recipient : document.getElementById('attentionTo').value,
+    expert1   : expertStr(1),
+    expert2   : expertStr(2),
+    expert3   : expertStr(3)
+  };
+
+  google.script.run
+    .withSuccessHandler(function(res) {
+      showResult(true, res.row
+        ? 'บันทึกคำขอ #' + res.row + ' เรียบร้อย และส่งอีเมลถึงอาจารย์ที่ปรึกษาหรืออาจารย์ผู้รับผิดชอบแล้ว'
+        : 'บันทึกข้อมูลเรียบร้อยแล้ว');
+      document.getElementById('mainForm').reset();
+      updateTimestamp();
+      updateBookTypeUI();
+      resetBtn(btn);
+    })
+    .withFailureHandler(function(err) {
+      showResult(false, err.message);
+      resetBtn(btn);
+    })
+    .submitForm(formData);
+});
+
+function resetBtn(btn) {
+  btn.disabled = false;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2">'
+    + '<path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>'
+    + ' ส่งคำขอ';
+}
+
+// ════════════════════════════════════════════════════════
+//  RESULT OVERLAY
+// ════════════════════════════════════════════════════════
+function showResult(ok, msg) {
+  var box   = document.getElementById('resultBox');
+  var icon  = document.getElementById('resultIcon');
+  var title = document.getElementById('resultTitle');
+  var desc  = document.getElementById('resultDesc');
+
+  box.className     = 'result-box ' + (ok ? 'result-ok' : 'result-err');
+  icon.textContent  = ok ? '✅' : '❌';
+  title.textContent = ok ? 'ส่งคำขอเรียบร้อยแล้ว!' : 'เกิดข้อผิดพลาด';
+  desc.innerHTML    = ok
+    ? msg + '<br><span style="font-size:12.5px;color:#6b7280;margin-top:6px;display:block">กรุณารอผลการพิจารณาจากอาจารย์ที่ปรึกษาหรืออาจารย์ผู้รับผิดชอบ</span>'
+    : 'ไม่สามารถส่งข้อมูลได้: ' + (msg || 'กรุณาลองใหม่อีกครั้ง');
+
+  document.getElementById('overlay').classList.add('show');
+}
+
+document.getElementById('btnClose').addEventListener('click', function() {
+  document.getElementById('overlay').classList.remove('show');
+});
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('show');
+});
+
+// ════════════════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════════════════
+function goToDashboard() {
+  google.script.run
+    .withSuccessHandler(function(url) {
+      window.top.location.href = url + '?view=dashboard';
+    })
+    .getScriptUrl();
+}
+
+document.getElementById('btnGoToDashboard').addEventListener('click', function() {
+  goToDashboard();
+});
+document.getElementById('btnGoDashOverlay').addEventListener('click', function() {
+  goToDashboard();
+});
+</script>
+</body>
+</html>

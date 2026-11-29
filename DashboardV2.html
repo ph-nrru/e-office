@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>แดชบอร์ดติดตามคำขอหนังสือราชการ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-50:#fff7fb; --pink-100:#ffe8f3; --pink-200:#ffcfe4;
+      --pink-400:#f472b6; --pink-500:#ec4899; --pink-600:#db2777; --pink-700:#be185d;
+      --purple:#7c3aed; --ink:#3f164d; --muted:#8a5a7b; --line:#f5d6e7;
+      --white:#fff; --green:#16a34a; --amber:#d97706; --red:#dc2626; --blue:#2563eb;
+      --shadow:0 12px 35px rgba(190,24,93,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:"Sarabun",sans-serif;color:var(--ink)}
+    body{
+      background:
+        radial-gradient(circle at top left,rgba(244,114,182,.18),transparent 34%),
+        radial-gradient(circle at top right,rgba(124,58,237,.12),transparent 30%),
+        linear-gradient(135deg,#fff9fc,#fff3f8 55%,#f6f0ff);
+      padding:clamp(14px,2.5vw,28px);
+    }
+    button,input,select{font:inherit}
+    .shell{max-width:1240px;margin:auto}
+    .hero{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      padding:22px 24px;margin-bottom:18px;background:rgba(255,255,255,.88);
+      border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:var(--shadow);
+      backdrop-filter:blur(10px)
+    }
+    .brand{display:flex;align-items:center;gap:15px;min-width:0}
+    .logo{
+      width:58px;height:58px;border-radius:19px;display:grid;place-items:center;flex:0 0 auto;
+      background:linear-gradient(135deg,var(--pink-400),var(--pink-700));color:white;
+      box-shadow:0 10px 24px rgba(219,39,119,.28);font-size:28px
+    }
+    h1{font-family:"Mitr",sans-serif;font-size:clamp(19px,2.5vw,27px);line-height:1.3;margin:0;font-weight:500}
+    .subtitle{margin:5px 0 0;color:var(--muted);font-size:14px}
+    .updated{text-align:right;color:var(--muted);font-size:12px;white-space:nowrap}
+    .updated strong{display:block;color:var(--pink-700);font-size:13px;margin-top:3px}
+
+    .stats{display:grid;grid-template-columns:repeat(6,minmax(145px,1fr));gap:13px;margin-bottom:18px}
+    .stat{
+      background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;
+      padding:17px;box-shadow:0 7px 22px rgba(190,24,93,.07);min-height:120px;
+      display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative
+    }
+    .stat::after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;right:-22px;top:-24px;background:currentColor;opacity:.06}
+    .stat.total{color:white;background:linear-gradient(135deg,var(--pink-500),var(--pink-700));border-color:transparent}
+    .stat.total .label,.stat.total .hint{color:rgba(255,255,255,.82)}
+    .stat.pending{color:var(--amber)} .stat.approved{color:var(--green)} .stat.rejected{color:var(--red)}
+    .stat.working{color:var(--blue)} .stat.done{color:#15803d}
+    .label{color:var(--muted);font-size:12px;font-weight:600}
+    .number{font-family:"Mitr",sans-serif;font-size:35px;line-height:1;font-weight:500;margin:10px 0 5px}
+    .hint{font-size:11px;color:var(--muted)}
+
+    .panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+    .toolbar{display:grid;grid-template-columns:minmax(220px,1fr) repeat(2,minmax(160px,220px)) auto;gap:10px;padding:16px;border-bottom:1px solid var(--line)}
+    .field{position:relative}
+    .field input,.field select{
+      width:100%;height:44px;border:1.5px solid var(--line);border-radius:13px;background:#fff;
+      color:var(--ink);padding:0 13px;outline:none;transition:.2s
+    }
+    .field input{padding-left:40px}
+    .field input:focus,.field select:focus{border-color:var(--pink-400);box-shadow:0 0 0 4px rgba(244,114,182,.13)}
+    .search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#c084a5;font-size:17px}
+    .btn{
+      height:44px;border:0;border-radius:13px;padding:0 16px;cursor:pointer;font-weight:600;
+      background:linear-gradient(135deg,var(--pink-500),var(--pink-700));color:white;
+      box-shadow:0 6px 16px rgba(219,39,119,.22)
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .meta{display:flex;justify-content:space-between;gap:12px;padding:11px 17px;color:var(--muted);font-size:12px;background:var(--pink-50)}
+    .table-scroll{overflow:auto;max-height:570px}
+    table{width:100%;border-collapse:collapse;min-width:760px}
+    th{position:sticky;top:0;z-index:2;background:#fff5fa;color:#74405f;font-size:12px;padding:13px 12px;text-align:center;border-bottom:1px solid var(--line)}
+    td{padding:12px;text-align:center;border-bottom:1px solid #fbedf4;font-size:13px;vertical-align:middle}
+    tr:hover td{background:#fffafd}
+    .left{text-align:left}
+    .request-id{font-weight:700;color:var(--pink-700)}
+    .badge{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+    .b-pending{background:#fff8e8;color:#92400e;border-color:#fde7a3}
+    .b-approved{background:#ecfdf3;color:#166534;border-color:#bbf7d0}
+    .b-rejected{background:#fff0f1;color:#991b1b;border-color:#fecaca}
+    .b-working{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+    .b-done{background:#ecfdf3;color:#166534;border-color:#bbf7d0}
+    .b-docpending{background:#fff1f7;color:#9d174d;border-color:#fbcfe8}
+    .b-other{background:#f8f4f7;color:#76566c;border-color:#eadde6}
+    .empty{padding:42px 18px;text-align:center;color:var(--muted)}
+    .spinner{width:22px;height:22px;border:3px solid #f6d8e8;border-top-color:var(--pink-500);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .mobile-list{display:none;padding:12px}
+    .request-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(190,24,93,.05)}
+    .request-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+    .request-type{font-weight:700;line-height:1.45}
+    .request-no{font-size:11px;color:var(--pink-700);font-weight:700;white-space:nowrap}
+    .request-detail{display:grid;grid-template-columns:95px 1fr;gap:6px;font-size:12.5px;margin-top:5px}
+    .request-detail span:first-child{color:var(--muted)}
+    .card-statuses{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:760px){
+      body{padding:10px}
+      .hero{align-items:flex-start;padding:17px;border-radius:20px}
+      .logo{width:48px;height:48px;border-radius:15px;font-size:23px}
+      .updated{display:none}
+      .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+      .stat{min-height:105px;padding:14px;border-radius:17px}
+      .number{font-size:30px}
+      .panel{border-radius:20px}
+      .toolbar{grid-template-columns:1fr 1fr;padding:12px}
+      .toolbar .search-field{grid-column:1/-1}
+      .toolbar .btn{grid-column:1/-1}
+      .table-scroll{display:none}
+      .mobile-list{display:block}
+      .meta{font-size:11px;padding:10px 13px}
+    }
+    @media(max-width:420px){
+      .toolbar{grid-template-columns:1fr}
+      .toolbar .search-field,.toolbar .btn{grid-column:auto}
+      .stats{grid-template-columns:1fr 1fr}
+      h1{font-size:18px}
+      .subtitle{font-size:12px}
+    }
+  </style>
+</head>
+<body class="eoffice-page">
+<? var sidebar = HtmlService.createTemplateFromFile('Sidebar');
+   sidebar.activeView = 'dashboard';
+?>
+<?!= sidebar.evaluate().getContent() ?>
+<div class="shell">
+  <section class="hero">
+    <div class="brand">
+      <div class="logo">📄</div>
+      <div>
+        <h1>แดชบอร์ดติดตามคำขอหนังสือราชการ</h1>
+        <p class="subtitle">คณะสาธารณสุขศาสตร์ มหาวิทยาลัยราชภัฏนครราชสีมา</p>
+      </div>
+    </div>
+    <div class="updated">อัปเดตข้อมูลล่าสุด<strong id="updatedAt">—</strong></div>
+  </section>
+
+  <section class="stats">
+    <article class="stat total"><div class="label">คำขอทั้งหมด</div><div class="number" id="countTotal">—</div><div class="hint">รายการในระบบ</div></article>
+    <article class="stat pending"><div class="label">รออนุมัติ</div><div class="number" id="countPending">—</div><div class="hint">รออาจารย์พิจารณา</div></article>
+    <article class="stat approved"><div class="label">อนุมัติแล้ว</div><div class="number" id="countApproved">—</div><div class="hint">ผ่านการพิจารณา</div></article>
+    <article class="stat rejected"><div class="label">ไม่อนุมัติ</div><div class="number" id="countRejected">—</div><div class="hint">ต้องตรวจสอบหรือแก้ไข</div></article>
+    <article class="stat working"><div class="label">กำลังจัดทำ</div><div class="number" id="countWorking">—</div><div class="hint">เจ้าหน้าที่กำลังดำเนินการ</div></article>
+    <article class="stat done"><div class="label">เสร็จสิ้น</div><div class="number" id="countDone">—</div><div class="hint">จัดทำเอกสารเรียบร้อย</div></article>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="field search-field"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="ค้นหา รหัสนักศึกษา หลักสูตร หรือประเภทหนังสือ"></div>
+      <div class="field"><select id="programFilter"><option value="">ทุกหลักสูตร</option></select></div>
+      <div class="field">
+        <select id="statusFilter">
+          <option value="">ทุกสถานะ</option>
+          <option value="pending">รออนุมัติ</option>
+          <option value="approved">อนุมัติแล้ว</option>
+          <option value="rejected">ไม่อนุมัติ</option>
+          <option value="working">กำลังจัดทำ</option>
+          <option value="done">เสร็จสิ้น</option>
+        </select>
+      </div>
+      <button class="btn" id="refreshBtn" type="button">↻ รีเฟรชข้อมูล</button>
+    </div>
+
+    <div class="meta">
+      <span id="resultText">กำลังโหลดข้อมูล...</span>
+      <span>รีเฟรชอัตโนมัติทุก 30 วินาที</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>รหัสนักศึกษา</th><th>หลักสูตร</th>
+          <th>ประเภทหนังสือ</th><th>ผลการพิจารณา</th><th>สถานะเอกสาร</th>
+        </tr></thead>
+        <tbody id="tableBody"><tr><td colspan="5"><div class="empty"><div class="spinner"></div>กำลังโหลดข้อมูล...</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="mobile-list" id="mobileList"><div class="empty"><div class="spinner"></div>กำลังโหลดข้อมูล...</div></div>
+  </section>
+</div>
+
+<script>
+  var allData = [];
+  var refreshTimer = null;
+  var el = {
+    total: document.getElementById('countTotal'),
+    pending: document.getElementById('countPending'),
+    approved: document.getElementById('countApproved'),
+    rejected: document.getElementById('countRejected'),
+    working: document.getElementById('countWorking'),
+    done: document.getElementById('countDone'),
+    updated: document.getElementById('updatedAt'),
+    search: document.getElementById('searchInput'),
+    program: document.getElementById('programFilter'),
+    status: document.getElementById('statusFilter'),
+    body: document.getElementById('tableBody'),
+    mobile: document.getElementById('mobileList'),
+    result: document.getElementById('resultText'),
+    refresh: document.getElementById('refreshBtn')
+  };
+
+  function safe(v){
+    return String(v == null ? '' : v)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+  function has(v, text){ return String(v || '').indexOf(text) !== -1; }
+  function requestClass(x){
+    if (has(x.status,'⏳')) return 'pending';
+    if (has(x.status,'❌')) return 'rejected';
+    if (has(x.status,'✅')) return 'approved';
+    return 'other';
+  }
+  function docClass(x){
+    var s = String(x.docStatus || '');
+    if (s.indexOf('เสร็จสิ้น') !== -1) return 'done';
+    if (s.indexOf('กำลังดำเนิน') !== -1) return 'working';
+    return 'pending';
+  }
+  function statusBadge(status){
+    var cls = has(status,'✅') ? 'b-approved' : has(status,'❌') ? 'b-rejected' : has(status,'⏳') ? 'b-pending' : 'b-other';
+    return '<span class="badge '+cls+'">'+safe(status || '—')+'</span>';
+  }
+  function docBadge(status){
+    var cls = has(status,'เสร็จสิ้น') ? 'b-done' : has(status,'กำลังดำเนิน') ? 'b-working' : has(status,'รอดำเนินการ') ? 'b-docpending' : 'b-other';
+    return '<span class="badge '+cls+'">'+safe(status || '—')+'</span>';
+  }
+  function updateStats(){
+    var total = allData.length, pending=0, approved=0, rejected=0, working=0, done=0;
+    allData.forEach(function(x){
+      var rs=requestClass(x), ds=docClass(x);
+      if(rs==='pending') pending++;
+      if(rs==='approved') approved++;
+      if(rs==='rejected') rejected++;
+      if(ds==='working') working++;
+      if(ds==='done') done++;
+    });
+    el.total.textContent=total; el.pending.textContent=pending; el.approved.textContent=approved;
+    el.rejected.textContent=rejected; el.working.textContent=working; el.done.textContent=done;
+  }
+  function buildProgramOptions(){
+    var current=el.program.value;
+    var programs={};
+    allData.forEach(function(x){ if(x.programName && x.programName!=='-') programs[x.programName]=true; });
+    el.program.innerHTML='<option value="">ทุกหลักสูตร</option>'+Object.keys(programs).sort().map(function(p){
+      return '<option value="'+safe(p)+'">'+safe(p)+'</option>';
+    }).join('');
+    if(programs[current]) el.program.value=current;
+  }
+  function getFiltered(){
+    var q=el.search.value.trim().toLowerCase(), program=el.program.value, status=el.status.value;
+    return allData.filter(function(x){
+      var text=[x.studentId,x.programName,x.bookType].join(' ').toLowerCase();
+      var matchQ=!q || text.indexOf(q)!==-1;
+      var matchProgram=!program || x.programName===program;
+      var matchStatus=!status || requestClass(x)===status || docClass(x)===status;
+      return matchQ && matchProgram && matchStatus;
+    });
+  }
+  function render(){
+    var rows=getFiltered();
+    el.result.textContent='แสดง '+rows.length+' จาก '+allData.length+' รายการ';
+    if(!rows.length){
+      el.body.innerHTML='<tr><td colspan="5"><div class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</div></td></tr>';
+      el.mobile.innerHTML='<div class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</div>';
+      return;
+    }
+    el.body.innerHTML=rows.map(function(x){
+      return '<tr>'+
+        '<td class="request-id">'+safe(x.studentId || '—')+'</td>'+
+        '<td class="left">'+safe(x.programName || '—')+'</td>'+
+        '<td class="left">'+safe(x.bookType || '—')+'</td>'+
+        '<td>'+statusBadge(x.status)+'</td>'+
+        '<td>'+docBadge(x.docStatus)+'</td>'+
+      '</tr>';
+    }).join('');
+    el.mobile.innerHTML=rows.map(function(x){
+      return '<article class="request-card">'+
+        '<div class="request-top"><div class="request-type">'+safe(x.bookType || '—')+'</div><div class="request-no">'+safe(x.studentId || '—')+'</div></div>'+
+        '<div class="request-detail"><span>รหัสนักศึกษา</span><strong>'+safe(x.studentId || '—')+'</strong></div>'+
+        '<div class="request-detail"><span>หลักสูตร</span><strong>'+safe(x.programName || '—')+'</strong></div>'+
+        '<div class="card-statuses">'+statusBadge(x.status)+docBadge(x.docStatus)+'</div>'+
+      '</article>';
+    }).join('');
+  }
+  function setLoading(){
+    el.body.innerHTML='<tr><td colspan="5"><div class="empty"><div class="spinner"></div>กำลังโหลดข้อมูล...</div></td></tr>';
+    el.mobile.innerHTML='<div class="empty"><div class="spinner"></div>กำลังโหลดข้อมูล...</div>';
+  }
+  function loadData(){
+    setLoading();
+    el.refresh.disabled=true;
+    google.script.run
+      .withSuccessHandler(function(data){
+        allData=Array.isArray(data) ? data : [];
+        updateStats(); buildProgramOptions(); render();
+        el.updated.textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' น.';
+        el.refresh.disabled=false;
+      })
+      .withFailureHandler(function(err){
+        var msg='โหลดข้อมูลไม่สำเร็จ: '+safe(err && err.message ? err.message : err);
+        el.body.innerHTML='<tr><td colspan="5"><div class="empty">'+msg+'</div></td></tr>';
+        el.mobile.innerHTML='<div class="empty">'+msg+'</div>';
+        el.result.textContent='เกิดข้อผิดพลาด';
+        el.refresh.disabled=false;
+      })
+      .getStatusTableForDashboard();
+  }
+
+  el.search.addEventListener('input',render);
+  el.program.addEventListener('change',render);
+  el.status.addEventListener('change',render);
+  el.refresh.addEventListener('click',loadData);
+  loadData();
+  refreshTimer=setInterval(loadData,30000);
+</script>
+</body>
+</html>
