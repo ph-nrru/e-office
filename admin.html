@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สำหรับเจ้าหน้าที่ | e-Office Student</title>
+<meta name="description" content="ระบบขอหนังสือราชการออนไลน์ คณะสาธารณสุขศาสตร์ มหาวิทยาลัยราชภัฏนครราชสีมา">
+<meta name="theme-color" content="#B81060">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23B81060'/%3E%3Cpath d='M12 7.5c-1.3-1-3-1.5-5-1.5v10c2 0 3.7.5 5 1.5 1.3-1 3-1.5 5-1.5V6c-2 0-3.7.5-5 1.5Zm0 0v10' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<nav class="sidebar" aria-label="เมนูระบบหนังสือราชการ">
+  <a class="brand" href="index.html">
+    <span class="brand__logo"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></span>
+    <span class="brand__text"><span class="brand__name">e-Office Student</span><span class="brand__sub" style="display:block">ระบบหนังสือราชการ<br>คณะสาธารณสุขศาสตร์</span></span>
+  </a>
+  <p class="nav-label">เมนูหลัก</p>
+  <div class="nav">
+    <a href="index.html"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg></span>ยื่นคำขอ</a>
+    <a href="dashboard.html"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>ติดตามสถานะ</a>
+    <a href="portal.html"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></span>ภาพรวมคำขอ</a>
+    <a href="admin.html" aria-current="page"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></span>สำหรับเจ้าหน้าที่</a>
+  </div>
+  <div class="sidebar__foot"><strong>มหาวิทยาลัยราชภัฏนครราชสีมา</strong>คณะสาธารณสุขศาสตร์</div>
+</nav>
+<main class="page">
+
+  <!-- หน้าเข้าสู่ระบบ -->
+  <section id="loginView" class="auth">
+    <div class="card">
+      <div class="auth__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg></div>
+      <h1 class="grad-text">เข้าสู่ระบบเจ้าหน้าที่</h1>
+      <p>ใช้ E-mail มหาวิทยาลัยและรหัสผ่านที่กำหนด</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" placeholder="name@nrru.ac.th" autocomplete="username"></div>
+        <div class="field"><label for="loginPassword">รหัสผ่าน</label><input id="loginPassword" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password"></div>
+        <button class="btn" id="loginBtn" type="submit">เข้าสู่ระบบ</button>
+        <div id="loginMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- หน้าแอดมิน -->
+  <section id="adminView" class="hidden">
+    <header class="hero hero--solid">
+      <div class="hero__left">
+        <div class="hero__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></div>
+        <div><h1 class="grad-text">ระบบแอดมินจัดทำหนังสือราชการ</h1><p id="adminInfo">กำลังโหลดข้อมูล...</p></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn--soft" href="portal.html">ภาพรวมคำขอ</a>
+        <button class="btn btn--soft" id="btnReload" type="button">↻ รีเฟรช</button>
+        <button class="btn btn--soft" id="btnLogout" type="button">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="field field--search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="q" type="search" placeholder="ค้นหา ชื่อ รหัสนักศึกษา รายวิชา โครงการ ประเภทหนังสือ หรือหลักสูตร"></div>
+        <div class="field"><select id="docFilter"><option value="">ทุกสถานะเอกสาร</option><option>รอดำเนินการ</option><option>กำลังดำเนินการ</option><option>เสร็จสิ้น</option></select></div>
+      </div>
+      <div class="meta"><span id="resultText">—</span><span>แสดงเฉพาะคำขอที่อาจารย์อนุมัติแล้ว</span></div>
+      <div class="table-scroll">
+        <table style="min-width:1080px">
+          <thead><tr><th>ลำดับ</th><th>นักศึกษา</th><th>หลักสูตร</th><th>ประเภทหนังสือ</th><th>เรื่อง/คำขอ</th><th>เรียนถึง</th><th>สถานะเอกสาร</th><th>ดำเนินการ</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="8" class="empty"><div class="loading"><span class="spinner"></span>กำลังโหลด...</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="confirmModal" class="backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal__head"><div class="modal__icon">📄</div><h2>ยืนยันการเปลี่ยนสถานะ</h2></div>
+    <div class="modal__body">กรุณาตรวจสอบก่อนยืนยันการบันทึกสถานะรายการนี้<br><span class="pill" id="modalStatus"></span></div>
+    <div class="modal__foot"><button class="btn btn--soft" type="button" id="btnCancel">ยกเลิก</button><button class="btn" id="btnConfirm" type="button">ยืนยันการบันทึก</button></div>
+  </div>
+</div>
+
+<div id="detailModal" class="backdrop" role="dialog" aria-modal="true">
+  <div class="modal modal--wide">
+    <div class="modal__head modal__head--left">
+      <div><div style="font-size:12.5px;opacity:.85">รายละเอียดสำหรับจัดทำหนังสือราชการ</div><h2 id="detailTitle">ข้อมูลคำขอ</h2></div>
+      <button class="close-x" type="button" data-close>×</button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="modal__foot" style="justify-content:flex-start"><button class="btn" type="button" id="btnCopy">📋 คัดลอกข้อมูลสำหรับทำหนังสือ</button><button class="btn btn--soft" type="button" data-close>ปิด</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var items = [], pending = null, current = null;
+  var next = new URLSearchParams(location.search).get('next');
+  if (next && !/^[a-z]+\.html$/.test(next)) next = null;
+
+  function showAdmin(){ $('loginView').classList.add('hidden'); $('adminView').classList.remove('hidden'); }
+  function showLogin(){ $('adminView').classList.add('hidden'); $('loginView').classList.remove('hidden'); $('loginPassword').value = ''; }
+
+  $('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = $('loginEmail').value.trim(), pw = $('loginPassword').value.trim(), btn = $('loginBtn');
+    if (!email || !pw) { $('loginMsg').innerHTML = '<div class="alert">กรุณากรอก E-mail และรหัสผ่าน</div>'; return; }
+    btn.disabled = true; btn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-color:rgba(255,255,255,.4);border-top-color:#fff"></span> กำลังตรวจสอบ...';
+    $('loginMsg').innerHTML = '';
+    EO.api('adminLogin', {email: email, password: pw}).then(function(res){
+      if (!res.success) { $('loginMsg').innerHTML = '<div class="alert">' + EO.esc(res.message) + '</div>'; return; }
+      EO.setToken(res.token);
+      if (next) { location.replace(next); return; }
+      showAdmin(); EO.toast('success', 'เข้าสู่ระบบสำเร็จ', 'ยินดีต้อนรับ ' + res.admin.name); load();
+    }).catch(function(err){
+      $('loginMsg').innerHTML = '<div class="alert">' + EO.esc(err.message) + '</div>';
+    }).then(function(){ btn.disabled = false; btn.textContent = 'เข้าสู่ระบบ'; });
+  });
+
+  function load(){
+    $('tbody').innerHTML = '<tr><td colspan="8" class="empty"><div class="loading"><span class="spinner"></span>กำลังโหลดข้อมูล...</div></td></tr>';
+    EO.api('getAdminRequests', {token: EO.token()}).then(function(res){
+      var a = res.admin; items = res.items || [];
+      $('adminInfo').innerHTML = '<strong>' + EO.esc(a.name) + '</strong> · ' + EO.esc(a.email) + '<br><span class="muted">ดูแล: ' + EO.esc((a.programs || []).join(', ')) + '</span>';
+      render();
+    }).catch(function(err){
+      EO.toast('error', 'ไม่สามารถโหลดข้อมูลได้', err.message);
+      EO.setToken(''); showLogin();
+    });
+  }
+
+  function render(){
+    var q = $('q').value.trim().toLowerCase(), f = $('docFilter').value;
+    var rows = items.filter(function(x){
+      var hay = [x.name,x.studentId,x.programName,x.courseName,x.research,x.bookType,x.advisor,x.recipient,x.target,x.expert1,x.expert2,x.expert3].join(' ').toLowerCase();
+      return (!q || hay.indexOf(q) !== -1) && (!f || x.docStatus === f);
+    });
+    $('resultText').textContent = 'แสดง ' + rows.length + ' จาก ' + items.length + ' รายการ';
+    if (!rows.length) { $('tbody').innerHTML = '<tr><td colspan="8" class="empty">ไม่พบรายการ</td></tr>'; return; }
+    $('tbody').innerHTML = rows.map(function(x){
+      return '<tr>' +
+        '<td class="id">#' + EO.esc(x.requestId) + '</td>' +
+        '<td><strong>' + EO.esc((x.prefix || '') + ' ' + (x.name || '')) + '</strong><br><span class="muted">' + EO.esc(x.studentId) + '</span></td>' +
+        '<td>' + EO.esc(x.programName) + '</td>' +
+        '<td style="min-width:200px">' + EO.esc(x.bookType) + '</td>' +
+        '<td style="min-width:240px">' + EO.esc(x.research) + '</td>' +
+        '<td style="min-width:180px">' + EO.esc(x.recipient) + '</td>' +
+        '<td>' + EO.docBadge(x.docStatus) + '</td>' +
+        '<td><div style="display:flex;gap:6px;flex-wrap:wrap">' +
+          '<button class="btn btn--sm btn--soft" data-detail="' + x.row + '">ดูรายละเอียด</button>' +
+          '<button class="btn btn--sm btn--work" data-row="' + x.row + '" data-status="กำลังดำเนินการ">กำลังทำ</button>' +
+          '<button class="btn btn--sm btn--ok" data-row="' + x.row + '" data-status="เสร็จสิ้น">เสร็จสิ้น</button>' +
+        '</div></td></tr>';
+    }).join('');
+  }
+
+  $('tbody').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.detail) return showDetail(+b.dataset.detail);
+    pending = {row: +b.dataset.row, status: b.dataset.status};
+    $('modalStatus').textContent = pending.status;
+    $('confirmModal').classList.add('show');
+  });
+  function closeModals(){ $('confirmModal').classList.remove('show'); $('detailModal').classList.remove('show'); pending = null; }
+  $('btnCancel').addEventListener('click', closeModals);
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', closeModals); });
+  ['confirmModal','detailModal'].forEach(function(id){ $(id).addEventListener('click', function(e){ if (e.target === this) closeModals(); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModals(); });
+
+  $('btnConfirm').addEventListener('click', function(){
+    if (!pending) return;
+    var btn = this; btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+    EO.api('updateDocStatus', {token: EO.token(), row: pending.row, status: pending.status}).then(function(res){
+      closeModals(); EO.toast('success', 'บันทึกสถานะสำเร็จ', res.message || 'บันทึกเรียบร้อยแล้ว'); load();
+    }).catch(function(err){ EO.toast('error', 'ไม่สามารถบันทึกได้', err.message); })
+      .then(function(){ btn.disabled = false; btn.textContent = 'ยืนยันการบันทึก'; });
+  });
+
+  function drow(l, v){ return '<div class="drow"><b>' + EO.esc(l) + '</b><span>' + EO.esc(v || '-') + '</span></div>'; }
+  function showDetail(row){
+    var x = items.find(function(i){ return +i.row === row; }); if (!x) return;
+    current = x;
+    $('detailTitle').textContent = '#' + x.requestId + ' ' + ((x.prefix || '') + ' ' + (x.name || '')).trim();
+    $('detailBody').innerHTML = '<div class="dgrid">' +
+      '<div class="dsec"><h3>👤 ข้อมูลผู้ขอ</h3>' + drow('ชื่อ-สกุล', ((x.prefix||'') + ' ' + (x.name||'')).trim()) + drow('รหัสนักศึกษา', x.studentId) + drow('ระดับการศึกษา', x.educationLevel) + drow('หลักสูตร', x.programName) + drow('เบอร์โทร', x.phone) + drow('E-mail', x.email) + '</div>' +
+      '<div class="dsec"><h3>🎓 ข้อมูลการเรียน/ผู้รับผิดชอบ</h3>' + drow('ปีการศึกษา', x.acadYear) + drow('อาจารย์ที่ปรึกษา/ผู้รับผิดชอบ', x.advisor) + drow('รายวิชา/โครงการ', x.courseName) + '</div>' +
+      '<div class="dsec full"><h3>📄 ข้อมูลสำคัญสำหรับจัดทำหนังสือ</h3>' + drow('ประเภทหนังสือ', x.bookType) + drow('ชื่อเรื่อง/รายละเอียดคำขอ', x.research) + drow('หนังสือเรียนถึง', x.recipient) + drow('กลุ่มเป้าหมาย/หน่วยงาน', x.target) + drow('จำนวนกลุ่มเป้าหมาย/ผู้เข้าร่วม', x.bookCount) + '</div>' +
+      '<div class="dsec full"><h3>🧑‍🔬 ผู้เชี่ยวชาญ/ผู้เกี่ยวข้อง</h3>' + drow('ผู้เชี่ยวชาญ 1', x.expert1) + drow('ผู้เชี่ยวชาญ 2', x.expert2) + drow('ผู้เชี่ยวชาญ 3', x.expert3) + '</div>' +
+    '</div>';
+    $('detailModal').classList.add('show');
+  }
+  $('btnCopy').addEventListener('click', function(){
+    var x = current; if (!x) return;
+    var text = ['ข้อมูลสำหรับจัดทำหนังสือราชการ',
+      'ผู้ขอ: ' + ((x.prefix||'') + ' ' + (x.name||'')).trim(), 'รหัสนักศึกษา: ' + (x.studentId||'-'),
+      'ระดับการศึกษา: ' + (x.educationLevel||'-'), 'หลักสูตร: ' + (x.programName||'-'), 'ปีการศึกษา: ' + (x.acadYear||'-'),
+      'อาจารย์ที่ปรึกษา/ผู้รับผิดชอบ: ' + (x.advisor||'-'), 'รายวิชา/โครงการ: ' + (x.courseName||'-'),
+      'ประเภทหนังสือ: ' + (x.bookType||'-'), 'ชื่อเรื่อง/รายละเอียดคำขอ: ' + (x.research||'-'),
+      'เรียนถึง: ' + (x.recipient||'-'), 'กลุ่มเป้าหมาย/หน่วยงาน: ' + (x.target||'-'),
+      'จำนวนกลุ่มเป้าหมาย/ผู้เข้าร่วม: ' + (x.bookCount||'-'),
+      'ผู้เชี่ยวชาญ 1: ' + (x.expert1||'-'), 'ผู้เชี่ยวชาญ 2: ' + (x.expert2||'-'), 'ผู้เชี่ยวชาญ 3: ' + (x.expert3||'-'),
+      'เบอร์โทร: ' + (x.phone||'-'), 'E-mail: ' + (x.email||'-')].join('\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){
+      EO.toast('success', 'คัดลอกแล้ว', 'นำข้อมูลไปวางในแบบหนังสือได้เลย');
+    }).catch(function(){ EO.toast('error', 'คัดลอกไม่สำเร็จ', 'กรุณาคัดลอกด้วยตนเอง'); });
+  });
+
+  $('q').addEventListener('input', render);
+  $('docFilter').addEventListener('change', render);
+  $('btnReload').addEventListener('click', load);
+  $('btnLogout').addEventListener('click', function(){
+    var t = EO.token(); if (t) EO.api('adminLogout', {token: t}).catch(function(){});
+    EO.setToken(''); items = []; showLogin();
+  });
+
+  if (EO.token()) { if (next) location.replace(next); else { showAdmin(); load(); } }
+})();
+</script>
+</body>
+</html>
