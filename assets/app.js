@@ -1,5 +1,3 @@
-line1
-  line2 ทดสอบ
 /* e-Office Student — ตัวเชื่อมกับ Google Apps Script */
 (function () {
   // URL ของเว็บแอป Apps Script (ลงท้ายด้วย /exec)
