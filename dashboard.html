@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ติดตามสถานะคำขอ | e-Office Student</title>
+<meta name="description" content="ระบบขอหนังสือราชการออนไลน์ คณะสาธารณสุขศาสตร์ มหาวิทยาลัยราชภัฏนครราชสีมา">
+<meta name="theme-color" content="#B81060">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23B81060'/%3E%3Cpath d='M12 7.5c-1.3-1-3-1.5-5-1.5v10c2 0 3.7.5 5 1.5 1.3-1 3-1.5 5-1.5V6c-2 0-3.7.5-5 1.5Zm0 0v10' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<nav class="sidebar" aria-label="เมนูระบบหนังสือราชการ">
+  <a class="brand" href="index.html">
+    <span class="brand__logo"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></span>
+    <span class="brand__text"><span class="brand__name">e-Office Student</span><span class="brand__sub" style="display:block">ระบบหนังสือราชการ<br>คณะสาธารณสุขศาสตร์</span></span>
+  </a>
+  <p class="nav-label">เมนูหลัก</p>
+  <div class="nav">
+    <a href="index.html"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m3.75 9v6m3-3H9m1.5-12H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg></span>ยื่นคำขอ</a>
+    <a href="dashboard.html" aria-current="page"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>ติดตามสถานะ</a>
+    <a href="portal.html"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg></span>ภาพรวมคำขอ</a>
+    <a href="admin.html"><span class="nav__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg></span>สำหรับเจ้าหน้าที่</a>
+  </div>
+  <div class="sidebar__foot"><strong>มหาวิทยาลัยราชภัฏนครราชสีมา</strong>คณะสาธารณสุขศาสตร์</div>
+</nav>
+<main class="page">
+  <header class="hero hero--solid">
+    <div class="hero__left">
+      <div class="hero__icon"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+      <div><h1 class="grad-text">ติดตามสถานะคำขอหนังสือราชการ</h1><p>คณะสาธารณสุขศาสตร์ มหาวิทยาลัยราชภัฏนครราชสีมา</p></div>
+    </div>
+    <div class="hero__aside">อัปเดตข้อมูลล่าสุด<strong id="updatedAt">—</strong></div>
+  </header>
+
+  <section class="stats stats--6">
+    <article class="stat stat--total"><div class="stat__label">คำขอทั้งหมด</div><div class="stat__num" id="cTotal">—</div><div class="stat__hint">รายการในระบบ</div></article>
+    <article class="stat stat--pending"><div class="stat__label">รออนุมัติ</div><div class="stat__num" id="cPending">—</div><div class="stat__hint">รออาจารย์พิจารณา</div></article>
+    <article class="stat stat--approved"><div class="stat__label">อนุมัติแล้ว</div><div class="stat__num" id="cApproved">—</div><div class="stat__hint">ผ่านการพิจารณา</div></article>
+    <article class="stat stat--rejected"><div class="stat__label">ไม่อนุมัติ</div><div class="stat__num" id="cRejected">—</div><div class="stat__hint">ต้องตรวจสอบหรือแก้ไข</div></article>
+    <article class="stat stat--working"><div class="stat__label">กำลังจัดทำ</div><div class="stat__num" id="cWorking">—</div><div class="stat__hint">เจ้าหน้าที่กำลังดำเนินการ</div></article>
+    <article class="stat stat--done"><div class="stat__label">เสร็จสิ้น</div><div class="stat__num" id="cDone">—</div><div class="stat__hint">จัดทำเอกสารเรียบร้อย</div></article>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="field field--search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="q" type="search" placeholder="ค้นหารหัสนักศึกษา หลักสูตร หรือประเภทหนังสือ"></div>
+      <div class="field"><select id="program"><option value="">ทุกหลักสูตร</option></select></div>
+      <div class="field"><select id="status">
+        <option value="">ทุกสถานะ</option><option value="pending">รออนุมัติ</option><option value="approved">อนุมัติแล้ว</option>
+        <option value="rejected">ไม่อนุมัติ</option><option value="working">กำลังจัดทำ</option><option value="done">เสร็จสิ้น</option>
+      </select></div>
+      <button class="btn" id="refresh" type="button">↻ รีเฟรช</button>
+    </div>
+    <div class="meta"><span id="resultText">กำลังโหลดข้อมูล...</span><span>รีเฟรชอัตโนมัติทุก 60 วินาที</span></div>
+    <div class="table-scroll has-mobile">
+      <table>
+        <thead><tr><th>รหัสนักศึกษา</th><th>หลักสูตร</th><th>ประเภทหนังสือ</th><th>ผลการพิจารณา</th><th>สถานะเอกสาร</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="5" class="empty"><div class="loading"><span class="spinner"></span>กำลังโหลดข้อมูล...</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="mlist" id="mlist"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var CACHE_KEY = 'eoffice_status_cache';
+  var data = [];
+
+  function rc(x){ return EO.has(x.status,'⏳') ? 'pending' : EO.has(x.status,'❌') ? 'rejected' : EO.has(x.status,'✅') ? 'approved' : 'other'; }
+  function dc(x){ return EO.has(x.docStatus,'เสร็จสิ้น') ? 'done' : EO.has(x.docStatus,'กำลังดำเนิน') ? 'working' : 'pending'; }
+
+  function stats(){
+    var c = {pending:0,approved:0,rejected:0,working:0,done:0};
+    data.forEach(function(x){ var r=rc(x), d=dc(x); if(c[r]!=null) c[r]++; if(d!=='pending') c[d]++; });
+    $('cTotal').textContent = data.length;
+    $('cPending').textContent = c.pending; $('cApproved').textContent = c.approved; $('cRejected').textContent = c.rejected;
+    $('cWorking').textContent = c.working; $('cDone').textContent = c.done;
+  }
+  function programs(){
+    var cur = $('program').value, set = {};
+    data.forEach(function(x){ if (x.programName && x.programName !== '-') set[x.programName] = 1; });
+    $('program').innerHTML = '<option value="">ทุกหลักสูตร</option>' + Object.keys(set).sort().map(function(p){ return '<option>' + EO.esc(p) + '</option>'; }).join('');
+    if (set[cur]) $('program').value = cur;
+  }
+  function render(){
+    var q = $('q').value.trim().toLowerCase(), p = $('program').value, s = $('status').value;
+    var rows = data.filter(function(x){
+      return (!q || [x.studentId, x.programName, x.bookType].join(' ').toLowerCase().indexOf(q) !== -1)
+        && (!p || x.programName === p) && (!s || rc(x) === s || dc(x) === s);
+    });
+    $('resultText').textContent = 'แสดง ' + rows.length + ' จาก ' + data.length + ' รายการ';
+    if (!rows.length) {
+      $('tbody').innerHTML = '<tr><td colspan="5" class="empty">ไม่พบข้อมูลที่ตรงกับตัวกรอง</td></tr>';
+      $('mlist').innerHTML = '<div class="empty muted" style="text-align:center;padding:30px">ไม่พบข้อมูลที่ตรงกับตัวกรอง</div>';
+      return;
+    }
+    $('tbody').innerHTML = rows.map(function(x){
+      return '<tr><td class="id">' + EO.esc(x.studentId || '—') + '</td><td>' + EO.esc(x.programName || '—') + '</td><td>' + EO.esc(x.bookType || '—') + '</td><td>' + EO.statusBadge(x.status) + '</td><td>' + EO.docBadge(x.docStatus) + '</td></tr>';
+    }).join('');
+    $('mlist').innerHTML = rows.map(function(x){
+      return '<article class="mcard"><div class="mcard__top">' + EO.esc(x.bookType || '—') + '<span>' + EO.esc(x.studentId || '—') + '</span></div>' +
+        '<div class="mcard__row"><span>หลักสูตร</span><strong>' + EO.esc(x.programName || '—') + '</strong></div>' +
+        '<div class="mcard__badges">' + EO.statusBadge(x.status) + EO.docBadge(x.docStatus) + '</div></article>';
+    }).join('');
+  }
+  function show(list, when){
+    data = Array.isArray(list) ? list : [];
+    stats(); programs(); render();
+    $('updatedAt').textContent = new Date(when || Date.now()).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) + ' น.';
+  }
+  function load(){
+    $('refresh').disabled = true;
+    EO.api('getStatusTable').then(function(list){
+      show(list);
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({t: Date.now(), d: list})); } catch(e) {}
+    }).catch(function(err){
+      if (!data.length) {
+        var m = 'โหลดข้อมูลไม่สำเร็จ: ' + EO.esc(err.message);
+        $('tbody').innerHTML = '<tr><td colspan="5" class="empty">' + m + '</td></tr>';
+        $('mlist').innerHTML = '<div class="muted" style="text-align:center;padding:30px">' + m + '</div>';
+        $('resultText').textContent = 'เกิดข้อผิดพลาด';
+      } else EO.toast('error', 'รีเฟรชไม่สำเร็จ', err.message);
+    }).then(function(){ $('refresh').disabled = false; });
+  }
+
+  // แสดงข้อมูลล่าสุดที่เคยโหลดไว้ทันที แล้วค่อยอัปเดตจากเซิร์ฟเวอร์
+  try { var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (c && c.d) show(c.d, c.t); } catch(e) {}
+  ['q'].forEach(function(id){ $(id).addEventListener('input', render); });
+  ['program','status'].forEach(function(id){ $(id).addEventListener('change', render); });
+  $('refresh').addEventListener('click', load);
+  load();
+  setInterval(function(){ if (!document.hidden) load(); }, 60000);
+})();
+</script>
+</body>
+</html>
